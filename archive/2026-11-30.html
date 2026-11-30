@@ -1,0 +1,5379 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A股每日多空戰報</title>
+<style>
+:root{--g1:#d4af37;--g2:#f5d77a;--bg:#0a0a0a;--up:#ff3b3b;--dn:#1fc46b}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:#e8e2cc;font-family:"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 20% 0%,#d4af3714,transparent 40%),radial-gradient(circle at 90% 60%,#d4af370d,transparent 40%);pointer-events:none}
+.gold{background:linear-gradient(90deg,var(--g1),var(--g2),#fff3c4,var(--g2),var(--g1));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:sh 5s linear infinite}
+@keyframes sh{to{background-position:200%}}
+.ticker{position:sticky;top:0;z-index:5;overflow:hidden;white-space:nowrap;background:#0d0b05ee;border-bottom:1px solid #d4af3755;font-size:13px;padding:7px 0;backdrop-filter:blur(6px)}
+.ticker div{display:inline-block;animation:mq 60s linear infinite}.ticker span{margin:0 18px}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#dash{display:none;padding:0 18px 20px;max-width:1360px;margin:auto}#dash.on{display:block}
+header{text-align:center;padding:26px 0 10px}
+.sec{margin-top:26px}.st{font-size:20px;letter-spacing:.2em;margin-bottom:6px;display:flex;align-items:center;gap:10px}.st:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#d4af3788,transparent)}
+.card{position:relative;background:linear-gradient(160deg,#16130a,#0c0c0c 60%);border:1px solid #d4af3738;border-radius:14px;padding:16px;box-shadow:0 0 20px #d4af370f;transition:transform .35s,box-shadow .35s,border-color .35s,opacity .8s;overflow:hidden}
+.card:hover{transform:translateY(-3px);box-shadow:0 0 30px #d4af3740;border-color:#d4af37aa}
+.rv{opacity:0;transform:translateY(24px)}.rv.show{opacity:1;transform:none}
+.grid{display:grid;gap:14px;margin-top:12px}.g6{grid-template-columns:repeat(auto-fit,minmax(195px,1fr))}.g5{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+@media(max-width:520px){.g2,.g3{grid-template-columns:1fr}}
+h3{font-size:14px;color:var(--g2);margin-bottom:10px;letter-spacing:.1em}h3:before{content:"◆ ";color:var(--g1)}
+.big{font-size:27px;font-weight:800;font-variant-numeric:tabular-nums}.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:#8a8068;font-size:11px}
+.verdict{text-align:center;margin:12px 0}.verdict b{font-size:clamp(40px,7vw,72px);letter-spacing:.15em;text-shadow:0 0 30px currentColor}
+.tbd{color:#a89a6a;border:1px dashed #a89a6a;padding:0 6px;border-radius:4px;font-size:11px}
+table{width:100%;font-size:12.5px;border-collapse:collapse}td,th{padding:5px 4px;border-bottom:1px solid #1f1c12;text-align:right}td:first-child,th:first-child{text-align:left}th{color:#a89a6a;font-weight:400}
+tr:hover td{background:#d4af3712}
+.bar{display:grid;grid-template-columns:96px 1fr 70px;align-items:center;gap:6px;font-size:12px;margin:4px 0}.bar i{display:block;height:12px;border-radius:3px;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.tm{position:relative;height:380px}.tm div{position:absolute;border:1px solid #0a0a0a;font-size:11px;padding:3px;overflow:hidden;color:#fff;transition:filter .2s;opacity:0;animation:fi .6s forwards}.tm div:hover{filter:brightness(1.4);z-index:2;outline:1px solid var(--g2)}
+@keyframes fi{to{opacity:1}}
+.lad{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid #1f1c12;padding:8px 0}.lad .h{min-width:64px;font-weight:800;font-size:18px}.chip{display:inline-block;margin:2px;padding:2px 7px;border:1px solid #ff3b3b66;border-radius:12px;font-size:11.5px;background:#ff3b3b14}
+ul{padding-left:18px;line-height:1.85;font-size:13.5px}.news li{margin-bottom:6px}.news b{color:var(--g2)}
+footer{text-align:center;color:#7a7058;font-size:12px;padding:30px 0;line-height:1.9;border-top:1px solid #d4af3730;margin-top:30px}
+.kv{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px dashed #2a2617}
+.ichart{position:relative}.ichart canvas{width:100%;height:420px;display:block;cursor:crosshair}.itip{position:absolute;pointer-events:none;background:#0d0b05ee;border:1px solid #d4af37;border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.6;display:none;box-shadow:0 0 18px #d4af3755;white-space:nowrap}
+.ibar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.lg{cursor:pointer;padding:3px 10px;border:1px solid #d4af3755;border-radius:14px;font-size:12px;user-select:none;transition:.2s}.lg.off{opacity:.3}.lg.on{border-color:#d4af37;box-shadow:0 0 10px #d4af3755}.lg i{display:inline-block;width:10px;height:3px;margin-right:5px;vertical-align:middle}
+.pbtn{background:linear-gradient(135deg,#d4af37,#f5d77a);color:#0a0a0a;border:0;border-radius:14px;padding:4px 14px;font-weight:700;cursor:pointer}.isum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}.isum>div{border:1px solid #d4af3730;border-radius:8px;padding:6px 8px;font-size:12px}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}.minis canvas{width:100%;height:110px}
+/* 黑金進場動畫 Kit — 取自 /workspace/tw-report/index.html */
+
+/* 美股版：--up:#22c55e; --dn:#ff4d4f */
+@keyframes sh{to{background-position:200%}}
+#intro{--g1:#f7e7a1;--g2:#d4af37;--g3:#8a6d1c;--up:#ff4d4f;--dn:#22c55e;position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#050505;transition:opacity 1s,visibility 1s}
+#intro.hide{opacity:0;visibility:hidden}#pc{position:absolute;inset:0}
+.it{position:relative;text-align:center;padding:20px}
+#intro .it h1{font-size:clamp(32px,8vw,76px);letter-spacing:.15em;margin:0;opacity:0;animation:rv 1.6s .4s forwards}
+#intro .it .sub{letter-spacing:.4em;color:var(--g2);margin:14px 0;opacity:0;animation:rv 1.2s 1.2s forwards}
+#intro .line{height:2px;width:0;margin:10px auto;background:linear-gradient(90deg,transparent,var(--g1),transparent);animation:ln 1.4s 1s forwards}
+@keyframes ln{to{width:min(80vw,620px)}}
+@keyframes rv{from{opacity:0;transform:translateY(30px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+#intro .vs{display:flex;gap:24px;justify-content:center;align-items:center;margin:20px 0;opacity:0;animation:rv 1s 2s forwards;font-size:clamp(18px,4vw,30px)}
+#intro .vs .b{color:var(--up);text-shadow:0 0 20px var(--up)}#intro .vs .r{color:var(--dn)}#intro .vs .s{color:#666}
+#intro .verdict{font-size:clamp(26px,6vw,48px);font-weight:900;color:var(--up);text-shadow:0 0 30px var(--up);opacity:0;animation:pop .8s 2.8s forwards}
+#intro .verdict.bear{color:var(--dn);text-shadow:0 0 30px var(--dn)}
+@keyframes pop{0%{opacity:0;transform:scale(2.5)}70%{transform:scale(.9)}100%{opacity:1;transform:scale(1)}}
+#enter{margin-top:28px;padding:14px 46px;font-size:18px;letter-spacing:.3em;background:transparent;color:var(--g1);border:1px solid var(--g2);border-radius:40px;cursor:pointer;box-shadow:0 0 20px #d4af3755,inset 0 0 20px #d4af3722;opacity:0;animation:rv 1s 3.4s forwards,gl 2s 4s infinite}
+@keyframes gl{50%{box-shadow:0 0 40px #d4af37aa,inset 0 0 30px #d4af3744}}
+
+#intro .ilist{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;max-width:760px;margin:16px auto 0;font-size:13px;opacity:0;animation:rv 1s 3.1s forwards}#intro .ilist b{font-weight:700}#intro .ilist .u{color:var(--up)}#intro .ilist .d{color:var(--dn)}
+</style></head><body>
+<script>
+/* ===== 每日更新：只需替換 DATA（由 build.py 從東方財富/新浪/樂咕/財聯社抓取生成）===== 金額單位：元；idx 欄位 [開,昨收,收,高,低,成交額] */
+const DATA={
+"tagline": "PMI 49.4 回升＋國家隊穩市預期延續，A股全面上漲：上證 +1.89% 收3674.49、創業板指 +4.02%、科創50 +5.63%，成交2.32萬億再放量3240億，4949股上漲、233股漲停，半導體／光刻機／算力硬件領漲，銀行逆市下跌（-1.25%），主力淨流入約482億",
+"date": "2026-11-30（週一）",
+"generated": "2026-11-30 18:00（台北 UTC+8）",
+"idx": {
+"上證指數": [
+3606.49,
+3600.54,
+3674.49,
+3674.49,
+3592.51,
+1094820262234
+],
+"深證成指": [
+10814.02,
+10853.29,
+11153.74,
+11178.3,
+10708.01,
+1228924112428.6
+],
+"創業板指": [
+2443.96,
+2442.59,
+2542.18,
+2556.16,
+2392.07,
+648821980147.55
+],
+"科創50": [
+1346.25,
+1353.14,
+1422.0,
+1429.61,
+1332.43,
+167405514630
+],
+"滬深300": [
+4063.06,
+4051.88,
+4114.32,
+4119.38,
+4026.77,
+703119399465
+],
+"北證50": [
+851.79,
+850.01,
+894.69,
+904.0,
+837.02,
+23611353371
+]
+},
+"turnover": {
+"total": 2323744000000.0,
+"chg": 323950000000.0,
+"src": "新浪行情：上證10948.20億＋深證12289.24億＝23237.44億（界面新聞同數：較前日放量3239.5億；本機重算前日19997.94億＋3239.50億相符）；不含北證，東方財富Choice含北證全市場口徑約2.35萬億（放量3298億）、同花順23470億；資料日2026-11-30"
+},
+"breadth": {
+"up": 4949,
+"down": 512,
+"flat": 0,
+"halt": 0,
+"zt": 233,
+"ztReal": 233,
+"dt": 0,
+"activity": 90.6,
+"src": "沪深京三市：4949漲、512跌（金融界／東方財富口徑）；數據寶『可交易A股』口徑4958漲、525跌（略有差異）；漲停233（界面新聞／新浪）vs 232（金融界），採233；跌停0（兩家一致）；炸板34為新浪榜單計數（單一來源）；平盤數與停牌數未取得，以0記；活躍度＝紅盤率4949÷(4949+512)＝90.6%（本機重算，未含平盤故略偏高）；資料日2026-11-30",
+"zb": 34
+},
+"ladder": [
+{
+"c": "000158",
+"n": "常山北明",
+"lb": 3,
+"pct": 10.019646644592285,
+"ind": "IT服務Ⅱ"
+},
+{
+"c": "000889",
+"n": "中嘉博創",
+"lb": 3,
+"pct": 10.0,
+"ind": "通信服務"
+},
+{
+"c": "002197",
+"n": "證通電子",
+"lb": 4,
+"pct": 10.051546096801758,
+"ind": "計算機設"
+},
+{
+"c": "002261",
+"n": "拓維信息",
+"lb": 3,
+"pct": 10.017345428466797,
+"ind": "軟件開發"
+},
+{
+"c": "002344",
+"n": "海寧皮城",
+"lb": 2,
+"pct": 10.0,
+"ind": "一般零售"
+},
+{
+"c": "002445",
+"n": "中南文化",
+"lb": 1,
+"pct": 10.031347274780273,
+"ind": "通用設備"
+},
+{
+"c": "002642",
+"n": "榮聯科技",
+"lb": 2,
+"pct": 10.043667793273926,
+"ind": "IT服務Ⅱ"
+},
+{
+"c": "002930",
+"n": "宏川智慧",
+"lb": 2,
+"pct": 10.029940605163574,
+"ind": "物流"
+},
+{
+"c": "300047",
+"n": "天源迪科",
+"lb": 2,
+"pct": 20.0,
+"ind": "軟件開發"
+},
+{
+"c": "600520",
+"n": "三佳科技",
+"lb": 3,
+"pct": 10.013592720031738,
+"ind": "半導體"
+},
+{
+"c": "603030",
+"n": "全築股份",
+"lb": 5,
+"pct": 10.126582145690918,
+"ind": "裝修裝飾"
+},
+{
+"c": "603373",
+"n": "安邦護衛",
+"lb": 3,
+"pct": 10.008316993713379,
+"ind": "專業服務"
+},
+{
+"c": "603608",
+"n": "天創股份",
+"lb": 2,
+"pct": 10.0,
+"ind": "服裝家紡"
+},
+{
+"c": "600381",
+"n": "青海春天",
+"lb": 1,
+"pct": 9.895833969116211,
+"ind": "食品加工"
+},
+{
+"c": "600410",
+"n": "華勝天成",
+"lb": 2,
+"pct": 10.0,
+"ind": "IT服務Ⅱ"
+},
+{
+"c": "600589",
+"n": "大位科技",
+"lb": 2,
+"pct": 9.949409484863281,
+"ind": "IT服務Ⅱ"
+},
+{
+"c": "603061",
+"n": "金海通",
+"lb": 2,
+"pct": 10.00157356262207,
+"ind": "半導體"
+},
+{
+"c": "603080",
+"n": "新疆火炬",
+"lb": 2,
+"pct": 9.976387023925781,
+"ind": "燃氣Ⅱ"
+},
+{
+"c": "603220",
+"n": "中貝通信",
+"lb": 2,
+"pct": 10.032787322998047,
+"ind": "通信服務"
+},
+{
+"c": "000409",
+"n": "雲鼎科技",
+"lb": 2,
+"pct": 9.975369453430176,
+"ind": "IT服務Ⅱ"
+},
+{
+"c": "603386",
+"n": "駿亞科技",
+"lb": 3,
+"pct": 10.01878547668457,
+"ind": "元件"
+},
+{
+"c": "002897",
+"n": "意華股份",
+"lb": 2,
+"pct": 10.009160995483398,
+"ind": "通信設備"
+},
+{
+"c": "000026",
+"n": "飛亞達",
+"lb": 2,
+"pct": 10.018298149108887,
+"ind": "飾品"
+},
+{
+"c": "000062",
+"n": "深圳華強",
+"lb": 2,
+"pct": 10.0,
+"ind": "其他電子"
+},
+{
+"c": "605178",
+"n": "時空科技",
+"lb": 2,
+"pct": 10.002083778381348,
+"ind": "專業工程"
+},
+{
+"c": "603306",
+"n": "華懋科技",
+"lb": 2,
+"pct": 9.997474670410156,
+"ind": "汽車零部"
+},
+{
+"c": "603421",
+"n": "鼎信通訊",
+"lb": 2,
+"pct": 9.960159301757812,
+"ind": "通信設備"
+},
+{
+"c": "000034",
+"n": "神州數碼",
+"lb": 2,
+"pct": 10.023419380187988,
+"ind": "IT服務Ⅱ"
+},
+{
+"c": "002708",
+"n": "光洋股份",
+"lb": 2,
+"pct": 10.003908157348633,
+"ind": "汽車零部"
+},
+{
+"c": "603051",
+"n": "鹿山新材",
+"lb": 3,
+"pct": 10.016695022583008,
+"ind": "化學制品"
+},
+{
+"c": "600619",
+"n": "海立股份",
+"lb": 2,
+"pct": 10.020732879638672,
+"ind": "家電零部"
+},
+{
+"c": "603186",
+"n": "華正新材",
+"lb": 2,
+"pct": 10.003992080688477,
+"ind": "元件"
+},
+{
+"c": "603009",
+"n": "北特科技",
+"lb": 2,
+"pct": 10.008857727050781,
+"ind": "汽車零部"
+},
+{
+"c": "000766",
+"n": "通化金馬",
+"lb": 2,
+"pct": 9.990485191345215,
+"ind": "化學制藥"
+},
+{
+"c": "002536",
+"n": "飛龍股份",
+"lb": 2,
+"pct": 9.991809844970703,
+"ind": "汽車零部"
+},
+{
+"c": "603496",
+"n": "恆爲科技",
+"lb": 2,
+"pct": 10.015897750854492,
+"ind": "計算機設"
+},
+{
+"c": "002119",
+"n": "康強電子",
+"lb": 2,
+"pct": 9.988962173461914,
+"ind": "半導體"
+},
+{
+"c": "301316",
+"n": "慧博雲通",
+"lb": 2,
+"pct": 20.0,
+"ind": "IT服務Ⅱ"
+},
+{
+"c": "002368",
+"n": "太極股份",
+"lb": 2,
+"pct": 10.027347564697266,
+"ind": "IT服務Ⅱ"
+},
+{
+"c": "002222",
+"n": "福晶科技",
+"lb": 2,
+"pct": 10.010537147521973,
+"ind": "光學光電"
+},
+{
+"c": "002872",
+"n": "天聖製藥",
+"lb": 5,
+"pct": 10.011641502380371,
+"ind": "化學制藥"
+},
+{
+"c": "300925",
+"n": "法本信息",
+"lb": 2,
+"pct": 19.984973907470703,
+"ind": "軟件開發"
+},
+{
+"c": "920092",
+"n": "漢鑫科技",
+"lb": 2,
+"pct": 29.971534729003906,
+"ind": "IT服務Ⅱ"
+},
+{
+"c": "603232",
+"n": "格爾軟件",
+"lb": 1,
+"pct": 9.968847274780273,
+"ind": "軟件開發"
+},
+{
+"c": "002298",
+"n": "中電鑫龍",
+"lb": 3,
+"pct": 10.051546096801758,
+"ind": "電網設備"
+},
+{
+"c": "002281",
+"n": "光迅科技",
+"lb": 2,
+"pct": 10.005743980407715,
+"ind": "通信設備"
+},
+{
+"c": "600825",
+"n": "新華傳媒",
+"lb": 2,
+"pct": 10.032362937927246,
+"ind": "出版"
+},
+{
+"c": "603040",
+"n": "新座標",
+"lb": 2,
+"pct": 9.988776206970215,
+"ind": "汽車零部"
+},
+{
+"c": "002272",
+"n": "川潤股份",
+"lb": 2,
+"pct": 10.037175178527832,
+"ind": "通用設備"
+},
+{
+"c": "600797",
+"n": "浙大網新",
+"lb": 2,
+"pct": 10.0,
+"ind": "IT服務Ⅱ"
+},
+{
+"c": "688535",
+"n": "華海誠科",
+"lb": 2,
+"pct": 20.0,
+"ind": "半導體"
+},
+{
+"c": "605168",
+"n": "三人行",
+"lb": 2,
+"pct": 9.99725341796875,
+"ind": "廣告營銷"
+},
+{
+"c": "003033",
+"n": "徵和工業",
+"lb": 2,
+"pct": 9.994280815124512,
+"ind": "摩托車及"
+},
+{
+"c": "605018",
+"n": "長華集團",
+"lb": 1,
+"pct": 9.968354225158691,
+"ind": "汽車零部"
+},
+{
+"c": "603955",
+"n": "靈動股份",
+"lb": 2,
+"pct": 10.007097244262695,
+"ind": "基礎建設"
+},
+{
+"c": "002081",
+"n": "金 螳 螂",
+"lb": 3,
+"pct": 9.95850658416748,
+"ind": "裝修裝飾"
+},
+{
+"c": "300695",
+"n": "兆豐股份",
+"lb": 1,
+"pct": 20.0,
+"ind": "汽車零部"
+},
+{
+"c": "603500",
+"n": "祥和實業",
+"lb": 1,
+"pct": 9.968521118164062,
+"ind": "軌交設備"
+},
+{
+"c": "002403",
+"n": "愛仕達",
+"lb": 2,
+"pct": 9.979839324951172,
+"ind": "小家電"
+},
+{
+"c": "000716",
+"n": "黑芝麻",
+"lb": 1,
+"pct": 10.0,
+"ind": "休閒食品"
+},
+{
+"c": "002436",
+"n": "興森科技",
+"lb": 2,
+"pct": 9.996213912963867,
+"ind": "元件"
+},
+{
+"c": "688489",
+"n": "三未信安",
+"lb": 1,
+"pct": 19.98219871520996,
+"ind": "計算機設"
+},
+{
+"c": "603956",
+"n": "威派格",
+"lb": 2,
+"pct": 10.077519416809082,
+"ind": "專用設備"
+},
+{
+"c": "002734",
+"n": "利民股份",
+"lb": 1,
+"pct": 10.032362937927246,
+"ind": "農化製品"
+},
+{
+"c": "300843",
+"n": "勝藍股份",
+"lb": 2,
+"pct": 19.99781608581543,
+"ind": "消費電子"
+},
+{
+"c": "600246",
+"n": "萬通發展",
+"lb": 2,
+"pct": 9.989142417907715,
+"ind": "房地產開"
+},
+{
+"c": "603629",
+"n": "利通電子",
+"lb": 2,
+"pct": 10.00801944732666,
+"ind": "消費電子"
+},
+{
+"c": "002409",
+"n": "雅克科技",
+"lb": 2,
+"pct": 9.995009422302246,
+"ind": "半導體"
+},
+{
+"c": "002947",
+"n": "恆銘達",
+"lb": 2,
+"pct": 10.004708290100098,
+"ind": "消費電子"
+},
+{
+"c": "688827",
+"n": "鈳銳鍶",
+"lb": 2,
+"pct": 20.002302169799805,
+"ind": "通用設備"
+},
+{
+"c": "603636",
+"n": "南威軟件",
+"lb": 2,
+"pct": 10.013908386230469,
+"ind": "IT服務Ⅱ"
+},
+{
+"c": "603626",
+"n": "科森科技",
+"lb": 2,
+"pct": 10.00772762298584,
+"ind": "消費電子"
+},
+{
+"c": "002723",
+"n": "小崧股份",
+"lb": 2,
+"pct": 10.035842895507812,
+"ind": "照明設備"
+},
+{
+"c": "300663",
+"n": "科藍軟件",
+"lb": 2,
+"pct": 20.030120849609375,
+"ind": "軟件開發"
+},
+{
+"c": "600839",
+"n": "四川長虹",
+"lb": 2,
+"pct": 9.954751014709473,
+"ind": "黑色家電"
+},
+{
+"c": "600641",
+"n": "先導基電",
+"lb": 2,
+"pct": 10.014410018920898,
+"ind": "半導體"
+},
+{
+"c": "300567",
+"n": "精測電子",
+"lb": 2,
+"pct": 20.001991271972656,
+"ind": "通用設備"
+},
+{
+"c": "603297",
+"n": "永新光學",
+"lb": 2,
+"pct": 9.995847702026367,
+"ind": "光學光電"
+},
+{
+"c": "002565",
+"n": "順灝股份",
+"lb": 3,
+"pct": 10.032362937927246,
+"ind": "包裝印刷"
+},
+{
+"c": "603090",
+"n": "宏盛股份",
+"lb": 2,
+"pct": 10.007974624633789,
+"ind": "通用設備"
+},
+{
+"c": "002037",
+"n": "保利聯合",
+"lb": 1,
+"pct": 10.047096252441406,
+"ind": "化學制品"
+},
+{
+"c": "002248",
+"n": "華東數控",
+"lb": 1,
+"pct": 9.988248825073242,
+"ind": "通用設備"
+},
+{
+"c": "300946",
+"n": "恆而達",
+"lb": 1,
+"pct": 20.0,
+"ind": "通用設備"
+},
+{
+"c": "000410",
+"n": "瀋陽機牀",
+"lb": 1,
+"pct": 10.0,
+"ind": "通用設備"
+},
+{
+"c": "600222",
+"n": "太龍藥業",
+"lb": 1,
+"pct": 10.073260307312012,
+"ind": "中藥Ⅱ"
+},
+{
+"c": "920870",
+"n": "恆進感應",
+"lb": 1,
+"pct": 30.000001907348633,
+"ind": "通用設備"
+},
+{
+"c": "000731",
+"n": "四川美豐",
+"lb": 1,
+"pct": 9.965035438537598,
+"ind": "農化製品"
+},
+{
+"c": "000837",
+"n": "秦川機牀",
+"lb": 1,
+"pct": 9.956709861755371,
+"ind": "通用設備"
+},
+{
+"c": "002902",
+"n": "銘普光磁",
+"lb": 1,
+"pct": 10.027700424194336,
+"ind": "通信設備"
+},
+{
+"c": "001306",
+"n": "夏廈精密",
+"lb": 2,
+"pct": 10.001980781555176,
+"ind": "通用設備"
+},
+{
+"c": "300607",
+"n": "拓斯達",
+"lb": 1,
+"pct": 20.0,
+"ind": "自動化設"
+},
+{
+"c": "002785",
+"n": "萬里石",
+"lb": 2,
+"pct": 10.010960578918457,
+"ind": "裝修建材"
+},
+{
+"c": "603105",
+"n": "芯能科技",
+"lb": 1,
+"pct": 10.0,
+"ind": "電力"
+},
+{
+"c": "603880",
+"n": "南衛股份",
+"lb": 1,
+"pct": 10.09009075164795,
+"ind": "醫療器械"
+},
+{
+"c": "000700",
+"n": "模塑科技",
+"lb": 2,
+"pct": 9.97304630279541,
+"ind": "汽車零部"
+},
+{
+"c": "603686",
+"n": "福龍馬",
+"lb": 1,
+"pct": 10.0,
+"ind": "環境治理"
+},
+{
+"c": "600560",
+"n": "金自天正",
+"lb": 1,
+"pct": 10.0,
+"ind": "專用設備"
+},
+{
+"c": "688636",
+"n": "智明達",
+"lb": 2,
+"pct": 19.98892593383789,
+"ind": "軍工電子"
+},
+{
+"c": "603119",
+"n": "浙江榮泰",
+"lb": 2,
+"pct": 10.001887321472168,
+"ind": "汽車零部"
+},
+{
+"c": "003021",
+"n": "兆威機電",
+"lb": 2,
+"pct": 10.001200675964355,
+"ind": "電機Ⅱ"
+},
+{
+"c": "605133",
+"n": "嶸泰股份",
+"lb": 1,
+"pct": 9.980806350708008,
+"ind": "汽車零部"
+},
+{
+"c": "002931",
+"n": "鋒龍股份",
+"lb": 1,
+"pct": 10.00800609588623,
+"ind": "通用設備"
+},
+{
+"c": "002892",
+"n": "科力爾",
+"lb": 1,
+"pct": 10.0578031539917,
+"ind": "電機Ⅱ"
+},
+{
+"c": "603236",
+"n": "移遠通信",
+"lb": 2,
+"pct": 10.005837440490723,
+"ind": "通信設備"
+},
+{
+"c": "001339",
+"n": "智微智能",
+"lb": 2,
+"pct": 9.996331214904785,
+"ind": "計算機設"
+},
+{
+"c": "603667",
+"n": "五洲新春",
+"lb": 2,
+"pct": 9.995903015136719,
+"ind": "通用設備"
+},
+{
+"c": "003029",
+"n": "吉大正元",
+"lb": 1,
+"pct": 9.980172157287598,
+"ind": "軟件開發"
+},
+{
+"c": "600715",
+"n": "文投控股",
+"lb": 1,
+"pct": 10.181818008422852,
+"ind": "遊戲Ⅱ"
+},
+{
+"c": "300984",
+"n": "金沃股份",
+"lb": 1,
+"pct": 19.992324829101562,
+"ind": "通用設備"
+},
+{
+"c": "300688",
+"n": "創業黑馬",
+"lb": 1,
+"pct": 20.0,
+"ind": "教育"
+},
+{
+"c": "002164",
+"n": "寧波東力",
+"lb": 2,
+"pct": 10.012948036193848,
+"ind": "通用設備"
+},
+{
+"c": "002048",
+"n": "寧波華翔",
+"lb": 2,
+"pct": 9.977324485778809,
+"ind": "汽車零部"
+},
+{
+"c": "603286",
+"n": "日盈電子",
+"lb": 1,
+"pct": 9.998050689697266,
+"ind": "汽車零部"
+},
+{
+"c": "603990",
+"n": "麥迪科技",
+"lb": 2,
+"pct": 9.989429473876953,
+"ind": "軟件開發"
+},
+{
+"c": "300652",
+"n": "雷迪克",
+"lb": 1,
+"pct": 20.006580352783203,
+"ind": "汽車零部"
+},
+{
+"c": "000559",
+"n": "萬向錢潮",
+"lb": 1,
+"pct": 9.990301132202148,
+"ind": "汽車零部"
+},
+{
+"c": "301313",
+"n": "凡拓數創",
+"lb": 1,
+"pct": 20.002498626708984,
+"ind": "數字媒體"
+},
+{
+"c": "688203",
+"n": "海正生材",
+"lb": 1,
+"pct": 19.97455596923828,
+"ind": "塑料"
+},
+{
+"c": "603007",
+"n": "順景科技",
+"lb": 1,
+"pct": 10.14084529876709,
+"ind": "汽車零部"
+},
+{
+"c": "601595",
+"n": "上海電影",
+"lb": 1,
+"pct": 10.012836456298828,
+"ind": "影視院線"
+},
+{
+"c": "920220",
+"n": "朗信電氣",
+"lb": 1,
+"pct": 29.987876892089844,
+"ind": "汽車零部"
+},
+{
+"c": "002990",
+"n": "盛視科技",
+"lb": 2,
+"pct": 9.98727798461914,
+"ind": "計算機設"
+},
+{
+"c": "603893",
+"n": "瑞芯微",
+"lb": 2,
+"pct": 9.999055862426758,
+"ind": "半導體"
+},
+{
+"c": "001325",
+"n": "元創股份",
+"lb": 1,
+"pct": 10.01263427734375,
+"ind": "橡膠"
+},
+{
+"c": "301391",
+"n": "卡萊特",
+"lb": 2,
+"pct": 20.0,
+"ind": "計算機設"
+},
+{
+"c": "002957",
+"n": "科瑞技術",
+"lb": 2,
+"pct": 10.008554458618164,
+"ind": "自動化設"
+},
+{
+"c": "300115",
+"n": "長盈精密",
+"lb": 1,
+"pct": 20.0,
+"ind": "消費電子"
+},
+{
+"c": "600525",
+"n": "長園集團",
+"lb": 1,
+"pct": 10.0,
+"ind": "電網設備"
+},
+{
+"c": "002046",
+"n": "國機精工",
+"lb": 2,
+"pct": 9.990043640136719,
+"ind": "通用設備"
+},
+{
+"c": "300901",
+"n": "中胤科技",
+"lb": 1,
+"pct": 19.969627380371094,
+"ind": "服裝家紡"
+},
+{
+"c": "605376",
+"n": "博遷新材",
+"lb": 2,
+"pct": 10.003091812133789,
+"ind": "金屬新材"
+},
+{
+"c": "603179",
+"n": "新泉股份",
+"lb": 1,
+"pct": 9.99074935913086,
+"ind": "汽車零部"
+},
+{
+"c": "605288",
+"n": "凱迪股份",
+"lb": 1,
+"pct": 9.994665145874023,
+"ind": "自動化設"
+},
+{
+"c": "600545",
+"n": "卓郎智能",
+"lb": 1,
+"pct": 9.926470756530762,
+"ind": "專用設備"
+},
+{
+"c": "605287",
+"n": "德才股份",
+"lb": 1,
+"pct": 10.011185646057129,
+"ind": "裝修裝飾"
+},
+{
+"c": "601869",
+"n": "長飛光纖",
+"lb": 2,
+"pct": 9.998193740844727,
+"ind": "通信設備"
+},
+{
+"c": "300339",
+"n": "潤和軟件",
+"lb": 2,
+"pct": 20.005765914916992,
+"ind": "IT服務Ⅱ"
+},
+{
+"c": "002242",
+"n": "九陽股份",
+"lb": 1,
+"pct": 10.011861801147461,
+"ind": "小家電"
+},
+{
+"c": "601208",
+"n": "東材科技",
+"lb": 2,
+"pct": 9.989410400390625,
+"ind": "塑料"
+},
+{
+"c": "600330",
+"n": "天通股份",
+"lb": 2,
+"pct": 10.013812065124512,
+"ind": "電子化學"
+},
+{
+"c": "002905",
+"n": "金逸影視",
+"lb": 1,
+"pct": 9.975369453430176,
+"ind": "影視院線"
+},
+{
+"c": "600584",
+"n": "長電科技",
+"lb": 2,
+"pct": 10.003803253173828,
+"ind": "半導體"
+},
+{
+"c": "002975",
+"n": "博傑股份",
+"lb": 2,
+"pct": 9.99421501159668,
+"ind": "自動化設"
+},
+{
+"c": "603124",
+"n": "江南新材",
+"lb": 2,
+"pct": 9.99705982208252,
+"ind": "金屬新材"
+},
+{
+"c": "688179",
+"n": "阿拉丁",
+"lb": 1,
+"pct": 20.0,
+"ind": "化學制品"
+},
+{
+"c": "002779",
+"n": "中堅科技",
+"lb": 2,
+"pct": 9.995835304260254,
+"ind": "專用設備"
+},
+{
+"c": "600114",
+"n": "東睦股份",
+"lb": 2,
+"pct": 10.01737117767334,
+"ind": "通用設備"
+},
+{
+"c": "002338",
+"n": "奧普光電",
+"lb": 2,
+"pct": 9.994416236877441,
+"ind": "軍工電子"
+},
+{
+"c": "603337",
+"n": "傑克科技",
+"lb": 2,
+"pct": 9.992049217224121,
+"ind": "專用設備"
+},
+{
+"c": "001239",
+"n": "永達股份",
+"lb": 1,
+"pct": 9.989909172058105,
+"ind": "工程機械"
+},
+{
+"c": "002535",
+"n": "林州重機",
+"lb": 1,
+"pct": 10.0,
+"ind": "專用設備"
+},
+{
+"c": "002747",
+"n": "埃斯頓",
+"lb": 1,
+"pct": 10.0,
+"ind": "自動化設"
+},
+{
+"c": "605358",
+"n": "立昂微",
+"lb": 2,
+"pct": 10.01108169555664,
+"ind": "半導體"
+},
+{
+"c": "002008",
+"n": "大族激光",
+"lb": 2,
+"pct": 9.995800018310547,
+"ind": "自動化設"
+},
+{
+"c": "002837",
+"n": "英維克",
+"lb": 2,
+"pct": 9.98810863494873,
+"ind": "專用設備"
+},
+{
+"c": "688195",
+"n": "騰景科技",
+"lb": 2,
+"pct": 20.001953125,
+"ind": "光學光電"
+},
+{
+"c": "600353",
+"n": "旭光電子",
+"lb": 2,
+"pct": 10.01220989227295,
+"ind": "其他電子"
+},
+{
+"c": "603256",
+"n": "宏和科技",
+"lb": 2,
+"pct": 10.004257202148438,
+"ind": "玻璃玻纖"
+},
+{
+"c": "002792",
+"n": "通宇通訊",
+"lb": 1,
+"pct": 10.022172927856445,
+"ind": "通信設備"
+},
+{
+"c": "001393",
+"n": "維通利",
+"lb": 2,
+"pct": 10.008505821228027,
+"ind": "電網設備"
+},
+{
+"c": "000510",
+"n": "新金路",
+"lb": 2,
+"pct": 9.98719596862793,
+"ind": "化學原料"
+},
+{
+"c": "603773",
+"n": "沃格光電",
+"lb": 2,
+"pct": 9.993979454040527,
+"ind": "光學光電"
+},
+{
+"c": "001309",
+"n": "德明利",
+"lb": 2,
+"pct": 9.998270034790039,
+"ind": "半導體"
+},
+{
+"c": "000988",
+"n": "華工科技",
+"lb": 2,
+"pct": 9.996899604797363,
+"ind": "自動化設"
+},
+{
+"c": "002979",
+"n": "雷賽智能",
+"lb": 2,
+"pct": 9.993552207946777,
+"ind": "自動化設"
+},
+{
+"c": "002371",
+"n": "北方華創",
+"lb": 2,
+"pct": 10.00037956237793,
+"ind": "半導體"
+},
+{
+"c": "688485",
+"n": "九州一軌",
+"lb": 2,
+"pct": 20.005643844604492,
+"ind": "軌交設備"
+},
+{
+"c": "002290",
+"n": "禾盛新材",
+"lb": 2,
+"pct": 10.014347076416016,
+"ind": "家電零部"
+},
+{
+"c": "002268",
+"n": "電科網安",
+"lb": 1,
+"pct": 10.024450302124023,
+"ind": "計算機設"
+},
+{
+"c": "002857",
+"n": "三暉電氣",
+"lb": 1,
+"pct": 10.022953033447266,
+"ind": "電網設備"
+},
+{
+"c": "002484",
+"n": "江海股份",
+"lb": 2,
+"pct": 10.0,
+"ind": "元件"
+},
+{
+"c": "002929",
+"n": "潤建股份",
+"lb": 2,
+"pct": 9.994039535522461,
+"ind": "通信服務"
+},
+{
+"c": "603283",
+"n": "賽騰股份",
+"lb": 2,
+"pct": 10.01293659210205,
+"ind": "自動化設"
+},
+{
+"c": "603163",
+"n": "聖暉集成",
+"lb": 2,
+"pct": 10.007440567016602,
+"ind": "專業工程"
+},
+{
+"c": "600699",
+"n": "均勝電子",
+"lb": 1,
+"pct": 9.983810424804688,
+"ind": "汽車零部"
+},
+{
+"c": "603757",
+"n": "大元泵業",
+"lb": 2,
+"pct": 10.0,
+"ind": "通用設備"
+},
+{
+"c": "002916",
+"n": "深南電路",
+"lb": 2,
+"pct": 9.999110221862793,
+"ind": "元件"
+},
+{
+"c": "603226",
+"n": "菲林格爾",
+"lb": 1,
+"pct": 9.995306968688965,
+"ind": "家居用品"
+},
+{
+"c": "002025",
+"n": "航天電器",
+"lb": 2,
+"pct": 10.007238388061523,
+"ind": "軍工電子"
+},
+{
+"c": "000962",
+"n": "東方鉭業",
+"lb": 2,
+"pct": 9.990455627441406,
+"ind": "小金屬"
+},
+{
+"c": "003031",
+"n": "中瓷電子",
+"lb": 2,
+"pct": 9.998709678649902,
+"ind": "通信設備"
+},
+{
+"c": "603950",
+"n": "長源東谷",
+"lb": 2,
+"pct": 9.992758750915527,
+"ind": "汽車零部"
+},
+{
+"c": "000151",
+"n": "中成股份",
+"lb": 1,
+"pct": 9.964412689208984,
+"ind": "貿易Ⅱ"
+},
+{
+"c": "300461",
+"n": "田中精機",
+"lb": 2,
+"pct": 20.005428314208984,
+"ind": "自動化設"
+},
+{
+"c": "605118",
+"n": "力鼎光電",
+"lb": 2,
+"pct": 10.021505355834961,
+"ind": "計算機設"
+},
+{
+"c": "603303",
+"n": "得邦照明",
+"lb": 2,
+"pct": 9.981684684753418,
+"ind": "照明設備"
+},
+{
+"c": "603986",
+"n": "兆易創新",
+"lb": 2,
+"pct": 9.998159408569336,
+"ind": "半導體"
+},
+{
+"c": "603052",
+"n": "可川科技",
+"lb": 2,
+"pct": 10.012399673461914,
+"ind": "消費電子"
+},
+{
+"c": "000676",
+"n": "智度股份",
+"lb": 1,
+"pct": 10.06289291381836,
+"ind": "廣告營銷"
+},
+{
+"c": "600371",
+"n": "萬向德農",
+"lb": 1,
+"pct": 10.035842895507812,
+"ind": "種植業"
+},
+{
+"c": "601908",
+"n": "京運通",
+"lb": 1,
+"pct": 10.0401611328125,
+"ind": "電力"
+},
+{
+"c": "600467",
+"n": "好當家",
+"lb": 1,
+"pct": 10.0,
+"ind": "漁業"
+},
+{
+"c": "002026",
+"n": "山東威達",
+"lb": 1,
+"pct": 9.966499328613281,
+"ind": "通用設備"
+},
+{
+"c": "688629",
+"n": "華豐科技",
+"lb": 2,
+"pct": 20.0,
+"ind": "軍工電子"
+},
+{
+"c": "603809",
+"n": "豪能股份",
+"lb": 1,
+"pct": 10.012360572814941,
+"ind": "汽車零部"
+},
+{
+"c": "603739",
+"n": "蔚藍生物",
+"lb": 2,
+"pct": 9.982638359069824,
+"ind": "化學制品"
+},
+{
+"c": "300873",
+"n": "海晨股份",
+"lb": 1,
+"pct": 20.018535614013672,
+"ind": "物流"
+},
+{
+"c": "920025",
+"n": "凱達重工",
+"lb": 1,
+"pct": 29.974159240722656,
+"ind": "專用設備"
+},
+{
+"c": "002971",
+"n": "和遠氣體",
+"lb": 2,
+"pct": 9.98719596862793,
+"ind": "化學制品"
+},
+{
+"c": "920593",
+"n": "鼎智科技",
+"lb": 1,
+"pct": 29.93539047241211,
+"ind": "自動化設"
+}
+],
+"mktFlow": {
+"date": "2026-11-30",
+"main": 48159000000.0,
+"small": -29250000000.0,
+"mid": -18910000000.0,
+"large": 14633000000.0,
+"xl": 33527000000.0,
+"src": "東方財富口徑（金十數據／準上市同數）：滬深兩市主力淨流入481.59億（超大單+335.27億、大單+146.33億、中單-189.10億、小單-292.50億）；數據寶口徑主力淨流入476.28億（差約5億，口徑不同）；行業主力：電子+191.25億、機械設備+85.31億、計算機+25.29億；半導體（細分）+127.47億（金投網／東財）；資料日2026-11-30"
+},
+"margin": {
+"date": "2026-11-23",
+"sse": 11376.77,
+"szse": 10263.26,
+"note": "兩融為T+1公布；此為11/23餘額（億元）。上交所11376.77（融資11189.33）＋深交所10263.26（融資10158.74）＝21640.03；較11/20合計21727.26約-87.23（交易所數據，經akshare；11/24數據尚未公布）"
+},
+"ext": {
+"恒生指數": [
+22902.43,
+0.92,
+207.66
+],
+"恒生科技": [
+3671.79,
+0.93,
+33.91
+],
+"黃金9999(上金所)": [
+784.93,
+0.12,
+0.93
+],
+"USD/CNH": [
+6.6531,
+-0.03,
+-0.002
+]
+},
+"mktFlowHist": [
+[
+"2026-11-24",
+-3788760079.0
+],
+[
+"2026-11-25",
+-48968250624.0
+],
+[
+"2026-11-26",
+824774656.0
+],
+[
+"2026-11-27",
+107672543232.0
+],
+[
+"2026-11-30",
+48159000000.0
+]
+],
+"indIn": [],
+"indOut": [],
+"conIn": [],
+"conOut": [],
+"heat": [
+{
+"c": "new_dzxx",
+"n": "電子信息",
+"p": 14.060045454545,
+"pct": 4.64,
+"amt": 180102702100.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_dzqj",
+"n": "電子器件",
+"p": 21.972042253521,
+"pct": 6.33,
+"amt": 174180496446.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_jxhy",
+"n": "機械行業",
+"p": 14.58381443299,
+"pct": 4.61,
+"amt": 107850279174.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_stock",
+"n": "次新股",
+"p": 71.287096774194,
+"pct": 6.06,
+"amt": 85593972016.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_jrhy",
+"n": "金融行業",
+"p": 13.085434782609,
+"pct": 0.81,
+"amt": 66627609668.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_hghy",
+"n": "化工行業",
+"p": 12.069785714286,
+"pct": 3.73,
+"amt": 54987076893.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_ysjs",
+"n": "有色金屬",
+"p": 15.918923076923,
+"pct": 3.28,
+"amt": 54497197375.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_qczz",
+"n": "汽車製造",
+"p": 13.27125,
+"pct": 3.85,
+"amt": 41520441189.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_swzz",
+"n": "生物製藥",
+"p": 14.088482758621,
+"pct": 0.77,
+"amt": 34869671052.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_yqyb",
+"n": "儀器儀表",
+"p": 14.477291666667,
+"pct": 5.49,
+"amt": 26782519677.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_jdhy",
+"n": "家電行業",
+"p": 16.106129032258,
+"pct": 2.98,
+"amt": 25456785047.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_dqhy",
+"n": "電器行業",
+"p": 12.934444444444,
+"pct": 3.41,
+"amt": 23746240083.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_nlmy",
+"n": "農林牧漁",
+"p": 8.1194915254237,
+"pct": 1.94,
+"amt": 23558878637.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_fdsb",
+"n": "發電設備",
+"p": 12.012542372881,
+"pct": 3.42,
+"amt": 22177936942.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_sybh",
+"n": "商業百貨",
+"p": 8.5710975609756,
+"pct": 2.04,
+"amt": 21638572559.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_dlhy",
+"n": "電力行業",
+"p": 7.5685,
+"pct": 0.73,
+"amt": 21527588984.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_fdc",
+"n": "房地產",
+"p": 5.4136363636364,
+"pct": 2.67,
+"amt": 19914167641.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_cmyl",
+"n": "傳媒娛樂",
+"p": 7.9111111111111,
+"pct": 3.68,
+"amt": 17997572019.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_qtxy",
+"n": "其它行業",
+"p": 7.7364609375,
+"pct": 3.57,
+"amt": 17678772209.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_jtys",
+"n": "交通運輸",
+"p": 6.8198666666667,
+"pct": 1.08,
+"amt": 17581991460.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_mthy",
+"n": "煤炭行業",
+"p": 9.69,
+"pct": 0.8,
+"amt": 16822155878.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_ljhy",
+"n": "釀酒行業",
+"p": 70.8884375,
+"pct": -0.22,
+"amt": 15724987895.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_sphy",
+"n": "食品行業",
+"p": 9.9344444444444,
+"pct": 1.23,
+"amt": 15227188737.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_jzjc",
+"n": "建築建材",
+"p": 5.379012345679,
+"pct": 1.87,
+"amt": 14861917316.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_blhy",
+"n": "玻璃行業",
+"p": 13.257894736842,
+"pct": 4.83,
+"amt": 12753588447.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_nyhf",
+"n": "農藥化肥",
+"p": 8.9704651162791,
+"pct": 1.41,
+"amt": 10184923604.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_zzhy",
+"n": "造紙行業",
+"p": 6.3554545454545,
+"pct": 1.69,
+"amt": 9519294661.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_fjzz",
+"n": "飛機制造",
+"p": 20.697857142857,
+"pct": 4.3,
+"amt": 8960111401.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_hqhy",
+"n": "化纖行業",
+"p": 7.9360869565217,
+"pct": 2.79,
+"amt": 8843549572.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_fzxl",
+"n": "服裝鞋類",
+"p": 7.7568181818182,
+"pct": 1.71,
+"amt": 8321313121.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_gthy",
+"n": "鋼鐵行業",
+"p": 5.5226923076923,
+"pct": 2.13,
+"amt": 7551612835.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_ysbz",
+"n": "印刷包裝",
+"p": 5.2694444444444,
+"pct": 3.06,
+"amt": 7295992036.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_syhy",
+"n": "石油行業",
+"p": 6.3814285714286,
+"pct": 1.38,
+"amt": 6827765029.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_slzp",
+"n": "塑料製品",
+"p": 7.4031034482759,
+"pct": 3.01,
+"amt": 6151086838.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_ylqx",
+"n": "醫療器械",
+"p": 13.494814814815,
+"pct": 1.53,
+"amt": 5978996744.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_fzhy",
+"n": "紡織行業",
+"p": 6.4332352941176,
+"pct": 2.4,
+"amt": 5533110556.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_jdly",
+"n": "酒店旅遊",
+"p": 11.41125,
+"pct": 1.87,
+"amt": 5470817644.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_cbzz",
+"n": "船舶製造",
+"p": 13.245714285714,
+"pct": 1.04,
+"amt": 4615302332.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_kfq",
+"n": "開發區",
+"p": 14.423,
+"pct": 5.22,
+"amt": 3341197691.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "new_glql",
+"n": "公路橋樑",
+"p": 6.8005555555556,
+"pct": -1.41,
+"amt": 3228847422.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+}
+],
+"stkAmt": [
+{
+"c": "300308",
+"n": "中際旭創",
+"p": 532.19,
+"pct": 3.11,
+"amt": 34993989963.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "300502",
+"n": "新易盛",
+"p": 240.4,
+"pct": 5.98,
+"amt": 28919941600.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "688825",
+"n": "長鑫科技",
+"p": 39.82,
+"pct": 7.83,
+"amt": 22549711853.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "688256",
+"n": "寒武紀",
+"p": 1144.99,
+"pct": 2.32,
+"amt": 20217229992.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "300750",
+"n": "寧德時代",
+"p": 218.8,
+"pct": 1.35,
+"amt": 16094872853.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "002384",
+"n": "東山精密",
+"p": 87.75,
+"pct": 10.0,
+"amt": 15377769013.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "300394",
+"n": "天孚通信",
+"p": 163.27,
+"pct": 1.71,
+"amt": 15092212480.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "603986",
+"n": "兆易創新",
+"p": 239.07,
+"pct": 10.0,
+"amt": 14374376689.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "688981",
+"n": "中芯國際",
+"p": 135.68,
+"pct": 0.94,
+"amt": 12111028696.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "688347",
+"n": "華虹宏力",
+"p": 227.05,
+"pct": 6.9,
+"amt": 11771033244.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+}
+],
+"stkUp": [
+{
+"c": "920870",
+"n": "恆進感應",
+"p": 12.22,
+"pct": 30.0,
+"amt": 53751876.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "920220",
+"n": "朗信電氣",
+"p": 53.62,
+"pct": 29.99,
+"amt": 315680589.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "920025",
+"n": "凱達重工",
+"p": 10.06,
+"pct": 29.97,
+"amt": 170663788.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "920092",
+"n": "漢鑫科技",
+"p": 31.96,
+"pct": 29.97,
+"amt": 147021997.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "920593",
+"n": "鼎智科技",
+"p": 18.1,
+"pct": 29.93,
+"amt": 249007689.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "920553",
+"n": "凱騰精工",
+"p": 6.81,
+"pct": 24.73,
+"amt": 54206226.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "920720",
+"n": "吉岡精密",
+"p": 7.49,
+"pct": 21.0,
+"amt": 57081438.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "300663",
+"n": "科藍軟件",
+"p": 7.97,
+"pct": 20.03,
+"amt": 625902211.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "300873",
+"n": "海晨股份",
+"p": 12.95,
+"pct": 20.02,
+"amt": 342837644.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "300652",
+"n": "雷迪克",
+"p": 36.47,
+"pct": 20.01,
+"amt": 584136454.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+}
+],
+"stkDn": [
+{
+"c": "300044",
+"n": "*ST賽爲",
+"p": 2.8,
+"pct": -10.26,
+"amt": 308774997.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "600818",
+"n": "ST中路",
+"p": 6.68,
+"pct": -7.99,
+"amt": 54387083.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "000826",
+"n": "*ST啓環",
+"p": 0.96,
+"pct": -7.69,
+"amt": 142258601.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "600537",
+"n": "*ST億晶",
+"p": 1.37,
+"pct": -6.16,
+"amt": 111064790.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "600803",
+"n": "新奧股份",
+"p": 20.72,
+"pct": -4.69,
+"amt": 535992118.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "600340",
+"n": "*ST華幸",
+"p": 1.07,
+"pct": -4.46,
+"amt": 119507286.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "603822",
+"n": "ST嘉澳",
+"p": 38.7,
+"pct": -4.14,
+"amt": 201658776.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "301273",
+"n": "瑞晨環保",
+"p": 44.1,
+"pct": -3.8,
+"amt": 212484936.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "688066",
+"n": "*ST航圖",
+"p": 3.14,
+"pct": -3.68,
+"amt": 65774047.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "600011",
+"n": "華能國際",
+"p": 7.5,
+"pct": -3.35,
+"amt": 1093923096.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+}
+],
+"etfAmt": [
+{
+"c": "511360",
+"n": "短融ETF海富通",
+"p": 114.217,
+"pct": 0.03,
+"amt": 67027718045.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "513310",
+"n": "中韓半導體ETF華泰柏瑞",
+"p": 3.872,
+"pct": 9.94,
+"amt": 43301588361.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "511880",
+"n": "銀華日利ETF",
+"p": 101.014,
+"pct": 0.01,
+"amt": 33955284184.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "511990",
+"n": "華寶添益ETF",
+"p": 99.998,
+"pct": 0.01,
+"amt": 25160150418.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "159915",
+"n": "創業板",
+"p": 2.557,
+"pct": 3.48,
+"amt": 22564396812.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "588170",
+"n": "科創半導體ETF華夏",
+"p": 0.811,
+"pct": 9.74,
+"amt": 20433309452.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "588000",
+"n": "科創50ETF華夏",
+"p": 1.499,
+"pct": 3.59,
+"amt": 18805147340.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "510300",
+"n": "滬深300ETF華泰柏瑞",
+"p": 4.183,
+"pct": 0.51,
+"amt": 13217874188.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "511110",
+"n": "公司債ETF易方達",
+"p": 100.925,
+"pct": 0.16,
+"amt": 12836300468.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "551550",
+"n": "科創債ETF華夏",
+"p": 101.465,
+"pct": 0.31,
+"amt": 12583246069.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+}
+],
+"etfUp": [
+{
+"c": "588710",
+"n": "科創半導體設備ETF華泰柏瑞",
+"p": 0.85,
+"pct": 11.26,
+"amt": 5049471836.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "159516",
+"n": "半導設備",
+"p": 0.556,
+"pct": 10.1,
+"amt": 3073059672.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "159813",
+"n": "芯片",
+"p": 0.591,
+"pct": 10.06,
+"amt": 696561040.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "512480",
+"n": "半導體ETF國聯安",
+"p": 0.843,
+"pct": 10.05,
+"amt": 2283690301.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "159995",
+"n": "芯片ETF",
+"p": 0.92,
+"pct": 10.05,
+"amt": 1265013242.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "563210",
+"n": "專精特新ETF富國",
+"p": 1.513,
+"pct": 10.04,
+"amt": 17038049.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "159560",
+"n": "芯片50",
+"p": 0.943,
+"pct": 10.04,
+"amt": 46034339.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "159537",
+"n": "信創ETF",
+"p": 0.724,
+"pct": 10.03,
+"amt": 16109455.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "159539",
+"n": "信創50",
+"p": 1.448,
+"pct": 10.03,
+"amt": 13747971.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "512760",
+"n": "芯片ETF國泰",
+"p": 0.911,
+"pct": 10.02,
+"amt": 852797064.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+}
+],
+"etfDn": [
+{
+"c": "516210",
+"n": "銀行ETF華安",
+"p": 1.531,
+"pct": -1.8,
+"amt": 12367563.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "561530",
+"n": "銀行ETF銀華",
+"p": 1.079,
+"pct": -1.73,
+"amt": 5684701.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "512730",
+"n": "銀行ETF鵬華",
+"p": 1.845,
+"pct": -1.6,
+"amt": 16435873.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "515020",
+"n": "銀行ETF華夏",
+"p": 1.935,
+"pct": -1.58,
+"amt": 191904367.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "159253",
+"n": "中證銀行",
+"p": 1.076,
+"pct": -1.47,
+"amt": 18113232.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "516310",
+"n": "銀行ETF易方達",
+"p": 1.494,
+"pct": -1.45,
+"amt": 521625441.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "563590",
+"n": "A500紅利低波動ETF國壽",
+"p": 1.041,
+"pct": -1.42,
+"amt": 877514.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "515290",
+"n": "銀行ETF天弘",
+"p": 1.619,
+"pct": -1.4,
+"amt": 141799009.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "159887",
+"n": "銀行ETF",
+"p": 1.478,
+"pct": -1.4,
+"amt": 139600347.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+},
+{
+"c": "512410",
+"n": "銀行ETF廣發",
+"p": 1.2,
+"pct": -1.4,
+"amt": 32897785.0,
+"main": null,
+"xl": null,
+"l": null,
+"m": null,
+"s": null
+}
+],
+"etfIn": [],
+"etfOut": [],
+"news": [
+[
+"11月製造業PMI 49.4回升0.1，生產指數升回擴張區",
+"國家統計局11/30 09:30公佈：11月製造業PMI 49.4%（比上月+0.1）；生產指數50.5%（+0.7，回到擴張）、新訂單49.4%（持平）；高技術製造業PMI 50.9%（連續22個月擴張）；非製造業商務活動49.7%（持平）、綜合PMI產出50.0%（+0.3，升至臨界點）（國家統計局、新華網）。中信建投研報稱上週五放量上攻後『中期底部已確立』、『政策底已顯現』，建議改變防禦思維、迎接跨年行情（環球網／東方財富）；僅為單一券商觀點，非保證。"
+],
+[
+"指數續漲：上證+1.89%、創業板指+4.02%、科創50+5.63%",
+"上證3674.49（+1.89%，盤中高3674.49＝收在最高、低3592.51）、深證成指11153.74（+3.14%）、創業板指2542.18（+4.02%）、科創50 1422.00（+5.63%）、滬深300 4114.32（+1.26%）、北證50 894.69（+5.04%）（新浪、騰訊行情一致；東財、新浪財經、金十同數）。科創50 11月漲逾22%、年線轉漲，三大指數月線集體收陽（金十數據）。滬深300上漲，今日無『滬深300跌超2%』警示。"
+],
+[
+"成交放量至2.32萬億，近全面上漲",
+"上證10948.20億＋深證12289.24億＝23237.44億，較前日19997.94億再放量3239.5億（界面新聞同數；含北證口徑2.35萬億，東財Choice）。4949股上漲、512股下跌，233股漲停、0股跌停（金融界、界面新聞；金融界記232）。連板：好當家13天8板、全築股份10天8板、九陽股份10天6板、寧波東力6天5板；三佳科技3連板、拓維信息3連板（界面新聞）。成交額居前：中際旭創(300308)349.9億、新易盛(300502)289.2億、長鑫科技(688825)225.5億（新浪榜單）。"
+],
+[
+"最強／最弱板塊",
+"最強：半導體（申萬板塊+7.60%）、光刻機（永新光學603297、芯碁微裝688630、大族激光002008、中瓷電子003031等漲停）、算力硬件／算力租賃、HBM、先進封裝（盛合晶微、華海誠科20cm漲停，長電科技600584漲停）、CPO（光迅科技002281漲停、東山精密2連板）、人形機器人（寧波東力6天5板）（新浪財經、同花順、金十）；申萬一級電子+6.66%、機械設備+6.21%、通信+4.79%、計算機+4.73%（數據寶）。最弱：銀行（-1.25%，浦發銀行600000、農業銀行601288、郵儲銀行601658、渝農商行601077領跌）、煤炭（-0.55%，中國神華601088收50.35、-1.00%）、石油石化-0.27%；中國移動(600941)收102.60（-2.74%）（新浪、騰訊一致；數據寶、同花順）。"
+],
+[
+"主力淨流入約482億，資金集中電子／機械",
+"東方財富口徑：滬深兩市主力淨流入481.59億（超大單+335.27億、大單+146.33億、中單-189.10億、小單-292.50億；前日+1076.73億）；數據寶口徑476.28億，已連續3個交易日淨流入（金十、準上市、數據寶）。行業主力：電子+191.25億、機械設備+85.31億、計算機+25.29億、傳媒+24.55億、汽車+24.03億；淨流出：煤炭-4.74億、食品飲料-2.29億（數據寶）；細分半導體+127.47億、通用設備+41.85億（金投網／東財）。個股：長鑫科技(688825)淨流入12.98億居首，新易盛(300502)淨流出13.11億、天孚通信(300394)淨流出10.27億（數據寶）。"
+],
+[
+"外圍與港股",
+"恒生指數22902.43（+0.92%）、恒生科技3671.79（+0.93%）（東方財富、騰訊一致）、黃金9999（上金所）784.93（+0.12%，東財單一來源）、USD/CNH 6.6531（-0.03%，東財單一來源）、中國10年期國債殖利率約1.5855%（-1.25%，東財單一來源，另daily_fear採11/27值1.5972%）。中貿會：2026年9月全球經貿摩擦指數101，中美關稅與貿易共識使關稅措施影響降至2025年1月以來新低（金融界）。"
+],
+[
+"紅利ETF：自身殖利率與回檔（規則提醒，非建議）",
+"中證紅利ETF招商(515080)收1.544、近12月殖利率4.53%（0.0700）／2025年度4.21%（未達4.3%，僅近12月口徑達標）、減碼價1.842／買回價1.628、250日高1.637回檔5.7%；紅利ETF易方達(515180)收1.353、4.51%（0.0610）／2025年4.51%、減碼價1.605／買回價1.419、高1.430回檔5.4%；紅利低波100ETF博時(159307)收1.053、4.62%（0.0486）／2025年4.70%（0.0495）、減碼價1.279／買回價1.130、高1.078回檔2.3%；央企紅利ETF華泰柏瑞(561580)收1.288、5.82%（0.0750）／2025年7.38%（0.0950）、減碼價1.974／買回價1.744、高1.305回檔1.3%；參考紅利ETF華泰柏瑞(510880)收3.373、4.24%＜4.3%未達標（高3.499，回檔3.6%）。收盤價新浪、騰訊一致（2026-11-30）；殖利率來自 daily_fear（ETF配息資料日2026-11-30；指數殖利率為2026-11-27舊資料）；250日高沿用前高（今日皆低於前高，高點不變）。無連3日站上減碼價、回檔皆未達10%。舊規則(≥4.3%)四檔皆在加碼區（510880未達標）；規則C今日皆未達（159307指數殖利率條件達標，但溫度63.0＜80）。『加碼區』只供尚未持有／新資金參考；老闆現有持股以持股建議為準（11/27收盤後最新建議：倉位82.3%高於70–80區間，建議減碼601088、515180；今日未重新評估）。"
+],
+[
+"資料限制",
+"2026-11-30 的 000922／930955 中證官網收盤、300ETF份額尚未公佈：翹翹板／創業紅利比／科創紅利比三個輪動訊號沿用 2026-11-27（舊資料），今日比值僅為估算；國家隊持倉為 2026-11-26（舊資料，價格抓取失敗）；恐慌溫度僅3/5項（缺廣度、融資：上交所尚未發布11/30融資資料），與五項齊全日不可直接比較；市場冷熱動量為新浪成交額前100單一來源；兩融餘額為T+1公佈；平盤數、停牌數未取得；主力資金為東方財富口徑（與數據寶差約5億）；黃金9999、USD/CNH、10年國債為東財單一來源；炸板數為新浪榜單單一來源。"
+]
+],
+"outlook": [
+"上證收3674.49（+1.89%），盤中高3674.49＝收在最高、低3592.51；3600整數關已站穩收復，3674.49（今日高點）為上方壓力，3606.49（前日收盤，跳空缺口上緣約3600）為下方支撐；創業板指2542.18（高2556.16、低2392.07，日內振幅約6.9%）、科創50 1422.00（高1429.61）收在高位附近。連兩日大漲後，今日收在最高點，慣性偏強，但乖離擴大，不宜追高、也不必預設見頂。",
+"恐慌溫度63.0【警戒】（依3/5項計算，缺廣度、融資，與五項齊全日不可直接比較；資料日2026-11-30）：回撤18.7%（分位71）、波動20.5（分位58）、放量1.37倍（近5日未下跌，不計入）；前一交易日(11/27)五項齊全為80.7，今日<80，無新訊號（≥80訊號首日為2026-10-22，30日內重複不算新訊號）。創業紅利比（399006÷000922）：官方指數資料未更新，正式訊號沿用2026-11-27（舊資料）0.4457、分位45.9%、偏紅利（創業30／紅利70）；今日估算比值＝2542.18÷5466.81＝0.4650（000922收盤騰訊單一來源，估算、未重算分位），離轉創業臨界0.3778更遠。科創紅利比（000688÷000922）11/27舊資料0.2455、分位59.2%、偏紅利；今日估算＝1422.00÷5466.81＝0.2601，仍在區間0.181–0.290內。翹翹板（創業板／紅利低波）11/27舊資料比值0.2093、中間區、空倉／現金池。成長端今日動作：創業板ETF易方達(159915)收2.557（+3.48%；成本2.542約+0.6%）：不動，仍高於2.40第一檔分批價、低於停利價2.669（還差約+4.4%），不因輪動加碼；科創50ETF廣發(588060)收0.899（+3.10%；成本0.779，約+15.4%）：不動，不加不減。國家隊持倉（300ETF規模佔比）為2026-11-26舊資料：規模4396.81億、佔比0.9332%、250日分位79.6、中性、5日變化+387.55億（+9.67%）；11/30份額未公佈。寶媽指數37.9【偏冷】（社羣溫度55.0、開戶熱度20.8，開戶資料2026-10月），擁擠度51.2【中性】（65檔，資料日2026-11-30），僅供參考。",
+"警示判定（資料日2026-11-30）：滬深300 +1.26%，無跌超2%；市場冷熱動量+16.23%（5日+18.4%，資料日2026-11-30，新浪成交額前100單一來源）屬『正常』（10–25），昨日已向上穿越+10（大盤類出場提醒11/27已發），今日無新穿越、+30未穿越；159915 2.557＜停利價2.669；中國神華(601088)收50.35＜62.40；中國移動(600941)收102.60＜124.45；恐慌溫度63.0＜80；寶媽指數37.9、擁擠度51.2皆未達新訊號；紅利ETF回檔均＜10%。→ 今日無警示觸發。觀察重點：3674高點能否續守、成交2.3萬億量能是否延續、動量能否連續多日站穩、科技股連漲後獲利了結壓力、銀行與紅利股逆勢走弱是否延續、12月首個交易日（12/1）資金面與增量政策。"
+],
+"intraday": {
+"t": [
+"09:31",
+"09:32",
+"09:33",
+"09:34",
+"09:35",
+"09:36",
+"09:37",
+"09:38",
+"09:39",
+"09:40",
+"09:41",
+"09:42",
+"09:43",
+"09:44",
+"09:45",
+"09:46",
+"09:47",
+"09:48",
+"09:49",
+"09:50",
+"09:51",
+"09:52",
+"09:53",
+"09:54",
+"09:55",
+"09:56",
+"09:57",
+"09:58",
+"09:59",
+"10:00",
+"10:01",
+"10:02",
+"10:03",
+"10:04",
+"10:05",
+"10:06",
+"10:07",
+"10:08",
+"10:09",
+"10:10",
+"10:11",
+"10:12",
+"10:13",
+"10:14",
+"10:15",
+"10:16",
+"10:17",
+"10:18",
+"10:19",
+"10:20",
+"10:21",
+"10:22",
+"10:23",
+"10:24",
+"10:25",
+"10:26",
+"10:27",
+"10:28",
+"10:29",
+"10:30",
+"10:31",
+"10:32",
+"10:33",
+"10:34",
+"10:35",
+"10:36",
+"10:37",
+"10:38",
+"10:39",
+"10:40",
+"10:41",
+"10:42",
+"10:43",
+"10:44",
+"10:45",
+"10:46",
+"10:47",
+"10:48",
+"10:49",
+"10:50",
+"10:51",
+"10:52",
+"10:53",
+"10:54",
+"10:55",
+"10:56",
+"10:57",
+"10:58",
+"10:59",
+"11:00",
+"11:01",
+"11:02",
+"11:03",
+"11:04",
+"11:05",
+"11:06",
+"11:07",
+"11:08",
+"11:09",
+"11:10",
+"11:11",
+"11:12",
+"11:13",
+"11:14",
+"11:15",
+"11:16",
+"11:17",
+"11:18",
+"11:19",
+"11:20",
+"11:21",
+"11:22",
+"11:23",
+"11:24",
+"11:25",
+"11:26",
+"11:27",
+"11:28",
+"11:29",
+"11:30",
+"13:01",
+"13:02",
+"13:03",
+"13:04",
+"13:05",
+"13:06",
+"13:07",
+"13:08",
+"13:09",
+"13:10",
+"13:11",
+"13:12",
+"13:13",
+"13:14",
+"13:15",
+"13:16",
+"13:17",
+"13:18",
+"13:19",
+"13:20",
+"13:21",
+"13:22",
+"13:23",
+"13:24",
+"13:25",
+"13:26",
+"13:27",
+"13:28",
+"13:29",
+"13:30",
+"13:31",
+"13:32",
+"13:33",
+"13:34",
+"13:35",
+"13:36",
+"13:37",
+"13:38",
+"13:39",
+"13:40",
+"13:41",
+"13:42",
+"13:43",
+"13:44",
+"13:45",
+"13:46",
+"13:47",
+"13:48",
+"13:49",
+"13:50",
+"13:51",
+"13:52",
+"13:53",
+"13:54",
+"13:55",
+"13:56",
+"13:57",
+"13:58",
+"13:59",
+"14:00",
+"14:01",
+"14:02",
+"14:03",
+"14:04",
+"14:05",
+"14:06",
+"14:07",
+"14:08",
+"14:09",
+"14:10",
+"14:11",
+"14:12",
+"14:13",
+"14:14",
+"14:15",
+"14:16",
+"14:17",
+"14:18",
+"14:19",
+"14:20",
+"14:21",
+"14:22",
+"14:23",
+"14:24",
+"14:25",
+"14:26",
+"14:27",
+"14:28",
+"14:29",
+"14:30",
+"14:31",
+"14:32",
+"14:33",
+"14:34",
+"14:35",
+"14:36",
+"14:37",
+"14:38",
+"14:39",
+"14:40",
+"14:41",
+"14:42",
+"14:43",
+"14:44",
+"14:45",
+"14:46",
+"14:47",
+"14:48",
+"14:49",
+"14:50",
+"14:51",
+"14:52",
+"14:53",
+"14:54",
+"14:55",
+"14:56",
+"14:57",
+"14:58",
+"14:59",
+"15:00"
+],
+"main": [
+3427003392.0,
+4659400192.0,
+5562756944.0,
+4832656752.0,
+5062012336.0,
+5585716144.0,
+4550116736.0,
+2540550848.0,
+1405866448.0,
+736097312.0,
+-1274805440.0,
+-2207594992.0,
+-2627661584.0,
+-3917948336.0,
+-5436348544.0,
+-6610956240.0,
+-7048426864.0,
+-7104765424.0,
+-6747980880.0,
+-6234478976.0,
+-5233311776.0,
+-4639397280.0,
+-4038472112.0,
+-3364972576.0,
+-3418361952.0,
+-2359294496.0,
+-1146844432.0,
+-466180336.0,
+-433207328.0,
+49227008.0,
+415410896.0,
+457530544.0,
+854968528.0,
+712911824.0,
+639698384.0,
+371552528.0,
+-164080896.0,
+-260519216.0,
+-549713360.0,
+-709047792.0,
+-857340400.0,
+-1316102768.0,
+-1654464656.0,
+-1551682736.0,
+-1593278000.0,
+-1572345216.0,
+-1478311152.0,
+-1395829968.0,
+-1172769120.0,
+-1016110512.0,
+-1302331392.0,
+-1386615584.0,
+-1590078560.0,
+-1565305472.0,
+-1695550368.0,
+-1840221712.0,
+-2030647488.0,
+-1749562512.0,
+-1685514848.0,
+-1222449664.0,
+-1087671408.0,
+-1084604784.0,
+-1037248624.0,
+-1055405088.0,
+-1441372912.0,
+-1852902992.0,
+-2343458688.0,
+-2485008720.0,
+-2539745334.0,
+-2638957211.0,
+-2712274150.0,
+-2705098670.0,
+-2615127646.0,
+-2729454307.0,
+-2902520447.0,
+-2875162927.0,
+-2853743790.0,
+-2839859022.0,
+-2818862206.0,
+-2728909758.0,
+-2319701934.0,
+-1920647662.0,
+-1553588782.0,
+-1276525822.0,
+-652292446.0,
+-283632782.0,
+18237538.0,
+394044498.0,
+997225698.0,
+1367229282.0,
+1523526814.0,
+1676094350.0,
+2165881096.0,
+2613477272.0,
+2914119384.0,
+3052806584.0,
+3824920344.0,
+4746416168.0,
+5598509944.0,
+6172612616.0,
+6797380024.0,
+6989167411.0,
+7153867171.0,
+7979354419.0,
+8994262275.0,
+9814845235.0,
+10760927523.0,
+11458092211.0,
+12251754003.0,
+12805375699.0,
+13256526499.0,
+14005619315.0,
+14738766339.0,
+15636112083.0,
+16504873795.0,
+17282082387.0,
+18278755123.0,
+18814850435.0,
+19149021683.0,
+20293999923.0,
+23929461187.0,
+25759550755.0,
+26584087667.0,
+27068557187.0,
+27434764179.0,
+27720509187.0,
+27967645171.0,
+28110669987.0,
+28190310851.0,
+28292169347.0,
+28246661747.0,
+28117584627.0,
+27989309043.0,
+27800840467.0,
+27737633219.0,
+27743803171.0,
+27408987891.0,
+27192924771.0,
+27234326851.0,
+27315541699.0,
+27299940499.0,
+27274521283.0,
+27099328291.0,
+27236087891.0,
+27172938483.0,
+27004334755.0,
+26963760579.0,
+26897783827.0,
+26669503395.0,
+26563270163.0,
+26641465281.0,
+26353128033.0,
+26076616209.0,
+25769123585.0,
+25624773217.0,
+25416983164.0,
+25322734274.0,
+25304508861.0,
+25294901200.0,
+25342782951.0,
+25247171374.0,
+25132548918.0,
+25206436547.0,
+25033803879.0,
+24934419865.0,
+24872226668.0,
+24865309830.0,
+24862744051.0,
+24928959342.0,
+25059076622.0,
+25362440772.0,
+25553441270.0,
+25648527997.0,
+25830804970.0,
+25890881216.0,
+26165535088.0,
+26377244580.0,
+26405870739.0,
+26536902688.0,
+26568485254.0,
+26527559334.0,
+27035766550.0,
+27215009958.0,
+27481614918.0,
+27708571055.0,
+28340738719.0,
+28846246159.0,
+29401842831.0,
+29936506031.0,
+30289534895.0,
+30661223088.0,
+30869631583.0,
+31033661148.0,
+31118435531.0,
+31330059515.0,
+31730569243.0,
+31922497787.0,
+32013382139.0,
+32282919483.0,
+32982930891.0,
+33711277131.0,
+34369868539.0,
+35319356011.0,
+35873205723.0,
+36470529275.0,
+37187795451.0,
+37612657579.0,
+37969223022.0,
+38375058798.0,
+38567888846.0,
+38570433966.0,
+38814123922.0,
+38935013426.0,
+39211959090.0,
+39612235874.0,
+39843607970.0,
+39809174210.0,
+39831452690.0,
+39927086594.0,
+39989660642.0,
+40178779938.0,
+40408679714.0,
+40718082722.0,
+41089949362.0,
+41670230530.0,
+42214661810.0,
+42904397154.0,
+43279482450.0,
+43548834162.0,
+43694898882.0,
+43864717650.0,
+44071450402.0,
+44332971890.0,
+44611740418.0,
+45004471186.0,
+45604456402.0,
+46070301154.0,
+46135706762.0,
+46135706762.0,
+48159438618.0
+],
+"small": [
+-987524352.0,
+-1165959168.0,
+-1977422080.0,
+-1418030592.0,
+-1689944320.0,
+-2291646352.0,
+-1531007488.0,
+109637936.0,
+870183744.0,
+1036471360.0,
+2984734928.0,
+3734542368.0,
+3846463632.0,
+4922005984.0,
+6456868224.0,
+7442452080.0,
+7769633600.0,
+7599321856.0,
+7382635040.0,
+6962873632.0,
+6053064464.0,
+5612910960.0,
+5231981184.0,
+4551410304.0,
+4654371008.0,
+4037856096.0,
+2985351296.0,
+2337391760.0,
+2449503952.0,
+2074494640.0,
+1746144064.0,
+1800059536.0,
+1504683520.0,
+1704362384.0,
+1911736672.0,
+2147567040.0,
+2664024336.0,
+2783908560.0,
+3168928448.0,
+3276471760.0,
+3271344080.0,
+3619989488.0,
+4053613824.0,
+3895613504.0,
+3747936240.0,
+3782320480.0,
+3516948048.0,
+3434607312.0,
+3238681600.0,
+2785053968.0,
+3049436896.0,
+2949271952.0,
+3162783264.0,
+3004187488.0,
+2923739088.0,
+2990046480.0,
+3092419408.0,
+2879693824.0,
+2747415136.0,
+2158378112.0,
+1927174224.0,
+1849512000.0,
+1589586976.0,
+1303960304.0,
+1593335424.0,
+1829463024.0,
+2221396000.0,
+2379487376.0,
+2369258592.0,
+2356261360.0,
+2484311280.0,
+2432547952.0,
+2282515472.0,
+2386757152.0,
+2483010992.0,
+2499960064.0,
+2463724592.0,
+2364629584.0,
+2351123952.0,
+2260196464.0,
+1949687312.0,
+1544839360.0,
+1243262176.0,
+1150628112.0,
+676980544.0,
+408351264.0,
+224312352.0,
+47481392.0,
+-355570704.0,
+-641236320.0,
+-675880880.0,
+-637677344.0,
+-915115856.0,
+-1344723664.0,
+-1612502976.0,
+-1575814928.0,
+-1980631216.0,
+-2608335936.0,
+-3201267152.0,
+-3590275088.0,
+-4110257136.0,
+-4231365280.0,
+-4257509536.0,
+-4699557008.0,
+-5267730400.0,
+-5840562128.0,
+-6521557440.0,
+-6906440480.0,
+-7518426928.0,
+-8001829248.0,
+-8119585248.0,
+-8592436912.0,
+-9083022096.0,
+-9643131424.0,
+-10286760784.0,
+-10724865488.0,
+-11551261072.0,
+-11978263872.0,
+-12105316608.0,
+-12703278192.0,
+-15081446464.0,
+-16563217728.0,
+-17288711584.0,
+-17560021424.0,
+-17791791136.0,
+-17961803376.0,
+-18229807088.0,
+-18318903392.0,
+-18341130752.0,
+-18376330320.0,
+-18478971920.0,
+-18283437424.0,
+-18199049968.0,
+-17878582496.0,
+-17882981216.0,
+-17954426640.0,
+-17567033328.0,
+-17294733136.0,
+-17351399008.0,
+-17505185552.0,
+-17507704480.0,
+-17423003040.0,
+-17118841152.0,
+-17291069984.0,
+-17274868736.0,
+-17102785328.0,
+-17023914560.0,
+-16941690176.0,
+-16685746688.0,
+-16607315200.0,
+-16821081104.0,
+-16715420112.0,
+-16355256848.0,
+-16090347776.0,
+-15935906048.0,
+-15728906064.0,
+-15650648432.0,
+-15602574688.0,
+-15617306624.0,
+-15658511312.0,
+-15626621168.0,
+-15507703664.0,
+-15617559392.0,
+-15454810864.0,
+-15355702480.0,
+-15282687600.0,
+-15280721056.0,
+-15258615936.0,
+-15243092224.0,
+-15272515248.0,
+-15458059680.0,
+-15659616000.0,
+-15719619520.0,
+-15903408752.0,
+-15836199952.0,
+-16006369504.0,
+-16212747552.0,
+-16233481056.0,
+-16328096048.0,
+-16246290608.0,
+-15980758928.0,
+-16286831808.0,
+-16328528960.0,
+-16546121872.0,
+-16670058976.0,
+-16813780624.0,
+-17164894128.0,
+-17584899984.0,
+-17980401696.0,
+-18200131744.0,
+-18354460768.0,
+-18417994896.0,
+-18509181312.0,
+-18438639824.0,
+-18420218048.0,
+-18819903088.0,
+-18899923232.0,
+-18811218592.0,
+-18829991568.0,
+-19121111808.0,
+-19505522080.0,
+-19895844224.0,
+-20537914800.0,
+-20846917632.0,
+-21258270160.0,
+-21803406416.0,
+-22017816272.0,
+-22196435472.0,
+-22518638928.0,
+-22656302000.0,
+-22544714000.0,
+-22785429424.0,
+-22741786864.0,
+-22988134112.0,
+-23456962976.0,
+-23723262848.0,
+-23589124896.0,
+-23597531760.0,
+-23661944736.0,
+-23731239968.0,
+-23745469568.0,
+-23939384768.0,
+-24147171072.0,
+-24373303680.0,
+-24766472576.0,
+-25145450048.0,
+-25685423408.0,
+-26038808416.0,
+-26278708272.0,
+-26343952400.0,
+-26355149680.0,
+-26446340112.0,
+-26625673296.0,
+-26927366080.0,
+-27225585184.0,
+-27599465248.0,
+-27948538592.0,
+-27991797730.0,
+-27991797730.0,
+-29249731986.0
+],
+"mid": [
+-2437173248.0,
+-3492441856.0,
+-3591547648.0,
+-3418227968.0,
+-3366390016.0,
+-3291161344.0,
+-3019666688.0,
+-2641464992.0,
+-2272064032.0,
+-1759470320.0,
+-1705438192.0,
+-1524347200.0,
+-1218610432.0,
+-1000082224.0,
+-1019816928.0,
+-839426736.0,
+-720810368.0,
+-496327840.0,
+-632216704.0,
+-734117456.0,
+-822090416.0,
+-974386912.0,
+-1194187408.0,
+-1186203072.0,
+-1241971632.0,
+-1683665664.0,
+-1840183536.0,
+-1874704096.0,
+-2017068528.0,
+-2121454992.0,
+-2158665440.0,
+-2255177840.0,
+-2359194624.0,
+-2414921872.0,
+-2549744880.0,
+-2515853872.0,
+-2499092848.0,
+-2515364384.0,
+-2617099888.0,
+-2567770976.0,
+-2411856864.0,
+-2303736640.0,
+-2398576432.0,
+-2344001680.0,
+-2155388464.0,
+-2210614688.0,
+-2038304784.0,
+-2041084320.0,
+-2066063008.0,
+-1768367472.0,
+-1746188288.0,
+-1561067488.0,
+-1572876688.0,
+-1437723184.0,
+-1227460384.0,
+-1151658832.0,
+-1064377040.0,
+-1128398608.0,
+-1061811872.0,
+-936867952.0,
+-838899760.0,
+-760482944.0,
+-552712192.0,
+-244038704.0,
+-150403424.0,
+26398928.0,
+123259280.0,
+103723840.0,
+171085904.0,
+284999696.0,
+228627200.0,
+273253456.0,
+332504208.0,
+341517792.0,
+416530912.0,
+375132864.0,
+389827472.0,
+474042784.0,
+465677856.0,
+465981632.0,
+367441504.0,
+374492944.0,
+310681088.0,
+124426464.0,
+-28928224.0,
+-124166048.0,
+-242245344.0,
+-441594352.0,
+-642949920.0,
+-726082128.0,
+-847774880.0,
+-1037268624.0,
+-1253260816.0,
+-1268928672.0,
+-1300271760.0,
+-1478438800.0,
+-1851179200.0,
+-2145010176.0,
+-2391822896.0,
+-2580003360.0,
+-2686710256.0,
+-2756776224.0,
+-2896538016.0,
+-3283954560.0,
+-3731981408.0,
+-3974098208.0,
+-4241858256.0,
+-4554431216.0,
+-4736639920.0,
+-4801539024.0,
+-5137873888.0,
+-5414798576.0,
+-5658587088.0,
+-5995201392.0,
+-6218305632.0,
+-6558530880.0,
+-6725931424.0,
+-6833585216.0,
+-7040764928.0,
+-7590721776.0,
+-8847862256.0,
+-9197280000.0,
+-9294995472.0,
+-9509080720.0,
+-9641900800.0,
+-9760957920.0,
+-9737094976.0,
+-9788886848.0,
+-9849198720.0,
+-9915254128.0,
+-9763890864.0,
+-9829914112.0,
+-9787872416.0,
+-9921694624.0,
+-9847813920.0,
+-9790395152.0,
+-9839215392.0,
+-9901863200.0,
+-9882330176.0,
+-9805946288.0,
+-9800886464.0,
+-9850418448.0,
+-9978892400.0,
+-9937118224.0,
+-9897925936.0,
+-9898701392.0,
+-9939813904.0,
+-9953998976.0,
+-9985336544.0,
+-9956427792.0,
+-9815464384.0,
+-9634497008.0,
+-9717049168.0,
+-9677631504.0,
+-9687996704.0,
+-9688306032.0,
+-9675707088.0,
+-9700605472.0,
+-9673333104.0,
+-9686353232.0,
+-9620384896.0,
+-9625707792.0,
+-9589305264.0,
+-9580077520.0,
+-9579153136.0,
+-9591691504.0,
+-9585061440.0,
+-9602869744.0,
+-9685241760.0,
+-9787898128.0,
+-9903444288.0,
+-9889800112.0,
+-9928721056.0,
+-9926514192.0,
+-10056417552.0,
+-10156960288.0,
+-10165426128.0,
+-10169339904.0,
+-10208953376.0,
+-10326441504.0,
+-10550697664.0,
+-10749247024.0,
+-10887688352.0,
+-10936569504.0,
+-11039428720.0,
+-11525059856.0,
+-11685116064.0,
+-11815126672.0,
+-11955720016.0,
+-12090098080.0,
+-12304052336.0,
+-12453047376.0,
+-12522500672.0,
+-12681802912.0,
+-12905760480.0,
+-12905800960.0,
+-13022876912.0,
+-13207304448.0,
+-13461620656.0,
+-13865360240.0,
+-14209558128.0,
+-14474858880.0,
+-14783796880.0,
+-15025975440.0,
+-15211512352.0,
+-15392768416.0,
+-15594378544.0,
+-15773865712.0,
+-15853594656.0,
+-15911171664.0,
+-16027014832.0,
+-16025625264.0,
+-16193550512.0,
+-16225043776.0,
+-16150337552.0,
+-16120577072.0,
+-16218096368.0,
+-16233460416.0,
+-16264944864.0,
+-16258541216.0,
+-16437415520.0,
+-16470284768.0,
+-16570298048.0,
+-16713300272.0,
+-16903971760.0,
+-17067757552.0,
+-17218972128.0,
+-17240586512.0,
+-17267503040.0,
+-17352147664.0,
+-17496896368.0,
+-17627979680.0,
+-17706379248.0,
+-17688334672.0,
+-17782361952.0,
+-17998739296.0,
+-18123118272.0,
+-18143909135.0,
+-18143909135.0,
+-18909706687.0
+],
+"large": [
+-86192128.0,
+674977792.0,
+1068434944.0,
+759855872.0,
+1327654848.0,
+1789528544.0,
+1404537568.0,
+580378528.0,
+313159136.0,
+147423328.0,
+-931544400.0,
+-1408109952.0,
+-1521839600.0,
+-2276587904.0,
+-3154134896.0,
+-3772258064.0,
+-3931162400.0,
+-3897570208.0,
+-3723902080.0,
+-3390532848.0,
+-2764064704.0,
+-2499450480.0,
+-2328127488.0,
+-2046133680.0,
+-2009843968.0,
+-1681598528.0,
+-1079205664.0,
+-677567232.0,
+-635030592.0,
+-270302576.0,
+-11112128.0,
+117805424.0,
+307371952.0,
+230747408.0,
+123344464.0,
+2303008.0,
+-279120720.0,
+-309517136.0,
+-511717088.0,
+-617954320.0,
+-605933936.0,
+-857955328.0,
+-1071763984.0,
+-1016519472.0,
+-1029188304.0,
+-1089132032.0,
+-1100245968.0,
+-1123325984.0,
+-1086467328.0,
+-908931264.0,
+-994190912.0,
+-1051550880.0,
+-1199727728.0,
+-1189220992.0,
+-1157954192.0,
+-1225216032.0,
+-1345035536.0,
+-1171289376.0,
+-1108960832.0,
+-888099088.0,
+-720191840.0,
+-658726208.0,
+-545743968.0,
+-432916416.0,
+-523585520.0,
+-622591136.0,
+-841053408.0,
+-942483168.0,
+-981809600.0,
+-1046281488.0,
+-1085631712.0,
+-1063810784.0,
+-1044634144.0,
+-1043804576.0,
+-1102285824.0,
+-1101007920.0,
+-1121939584.0,
+-1142874224.0,
+-1163231264.0,
+-1124063248.0,
+-1092012688.0,
+-915869040.0,
+-827527408.0,
+-694284624.0,
+-410320064.0,
+-198408048.0,
+-31473536.0,
+120136784.0,
+289749472.0,
+430446336.0,
+465274272.0,
+531789840.0,
+774845808.0,
+975919952.0,
+1095159648.0,
+1095104752.0,
+1399842768.0,
+1694325744.0,
+1962957856.0,
+2199105760.0,
+2446168624.0,
+2515390192.0,
+2499364368.0,
+2646437952.0,
+2986844992.0,
+3258732288.0,
+3587504528.0,
+3840520224.0,
+4155016816.0,
+4449484080.0,
+4596696928.0,
+4948004112.0,
+5188724704.0,
+5442537408.0,
+5779875616.0,
+6047171360.0,
+6458980912.0,
+6647806016.0,
+6775119680.0,
+7187771296.0,
+8368201696.0,
+9287357328.0,
+9768540160.0,
+9960028960.0,
+10118319344.0,
+10347900448.0,
+10528567616.0,
+10569489632.0,
+10477949216.0,
+10487154992.0,
+10526219184.0,
+10419430400.0,
+10508181216.0,
+10420852512.0,
+10415828928.0,
+10405683520.0,
+10240867216.0,
+10164464064.0,
+10192057280.0,
+10200242224.0,
+10150579600.0,
+10136222560.0,
+9964142944.0,
+10112619744.0,
+10055859680.0,
+9955420304.0,
+9839333104.0,
+9754296720.0,
+9657585472.0,
+9608352896.0,
+9665742256.0,
+9521259616.0,
+9363317936.0,
+9149533072.0,
+9052468704.0,
+8948534928.0,
+8875611616.0,
+8818278960.0,
+8832834912.0,
+8786885184.0,
+8707478352.0,
+8680211296.0,
+8670415728.0,
+8619133856.0,
+8553505776.0,
+8538720208.0,
+8538155888.0,
+8506535328.0,
+8502160352.0,
+8473099296.0,
+8548207888.0,
+8649831696.0,
+8690738592.0,
+8785895680.0,
+8807348816.0,
+8877123328.0,
+8918076160.0,
+8930215072.0,
+9012185360.0,
+9030961872.0,
+8942470016.0,
+9088567904.0,
+9082265440.0,
+9196045712.0,
+9307279024.0,
+9292371504.0,
+9500624160.0,
+9761852080.0,
+10001557264.0,
+10145295120.0,
+10236658928.0,
+10251398992.0,
+10236606064.0,
+10204818384.0,
+10214217680.0,
+10393695184.0,
+10446976016.0,
+10431602064.0,
+10501954592.0,
+10710444304.0,
+10984449392.0,
+11248483280.0,
+11438861488.0,
+11628546848.0,
+11817178672.0,
+12036186448.0,
+12193427248.0,
+12218996448.0,
+12347257632.0,
+12323267552.0,
+12291346640.0,
+12368333280.0,
+12371034288.0,
+12465009296.0,
+12612987312.0,
+12668155408.0,
+12556680864.0,
+12538208544.0,
+12506079920.0,
+12535407184.0,
+12608948272.0,
+12684581280.0,
+12823228784.0,
+12907561264.0,
+13014682720.0,
+13148587680.0,
+13353253152.0,
+13414907776.0,
+13510632992.0,
+13458111584.0,
+13527008640.0,
+13558254624.0,
+13646321280.0,
+13737895600.0,
+13859928656.0,
+14169050576.0,
+14457502128.0,
+14495943933.0,
+14495943933.0,
+14632508301.0
+],
+"xl": [
+3513195520.0,
+3984422400.0,
+4494322000.0,
+4072800880.0,
+3734357488.0,
+3796187600.0,
+3145579168.0,
+1960172320.0,
+1092707312.0,
+588673984.0,
+-343261040.0,
+-799485040.0,
+-1105821984.0,
+-1641360432.0,
+-2282213648.0,
+-2838698176.0,
+-3117264464.0,
+-3207195216.0,
+-3024078800.0,
+-2843946128.0,
+-2469247072.0,
+-2139946800.0,
+-1710344624.0,
+-1318838896.0,
+-1408517984.0,
+-677695968.0,
+-67638768.0,
+211386896.0,
+201823264.0,
+319529584.0,
+426523024.0,
+339725120.0,
+547596576.0,
+482164416.0,
+516353920.0,
+369249520.0,
+115039824.0,
+48997920.0,
+-37996272.0,
+-91093472.0,
+-251406464.0,
+-458147440.0,
+-582700672.0,
+-535163264.0,
+-564089696.0,
+-483213184.0,
+-378065184.0,
+-272503984.0,
+-86301792.0,
+-107179248.0,
+-308140480.0,
+-335064704.0,
+-390350832.0,
+-376084480.0,
+-537596176.0,
+-615005680.0,
+-685611952.0,
+-578273136.0,
+-576554016.0,
+-334350576.0,
+-367479568.0,
+-425878576.0,
+-491504656.0,
+-622488672.0,
+-917787392.0,
+-1230311856.0,
+-1502405280.0,
+-1542525552.0,
+-1557935734.0,
+-1592675723.0,
+-1626642438.0,
+-1641287886.0,
+-1570493502.0,
+-1685649731.0,
+-1800234623.0,
+-1774155007.0,
+-1731804206.0,
+-1696984798.0,
+-1655630942.0,
+-1604846510.0,
+-1227689246.0,
+-1004778622.0,
+-726061374.0,
+-582241198.0,
+-241972382.0,
+-85224734.0,
+49711074.0,
+273907714.0,
+707476226.0,
+936782946.0,
+1058252542.0,
+1144304510.0,
+1391035288.0,
+1637557320.0,
+1818959736.0,
+1957701832.0,
+2425077576.0,
+3052090424.0,
+3635552088.0,
+3973506856.0,
+4351211400.0,
+4473777219.0,
+4654502803.0,
+5332916467.0,
+6007417283.0,
+6556112947.0,
+7173422995.0,
+7617571987.0,
+8096737187.0,
+8355891619.0,
+8659829571.0,
+9057615203.0,
+9550041635.0,
+10193574675.0,
+10724998179.0,
+11234911027.0,
+11819774211.0,
+12167044419.0,
+12373902003.0,
+13106228627.0,
+15561259491.0,
+16472193427.0,
+16815547507.0,
+17108528227.0,
+17316444835.0,
+17372608739.0,
+17439077555.0,
+17541180355.0,
+17712361635.0,
+17805014355.0,
+17720442563.0,
+17698154227.0,
+17481127827.0,
+17379987955.0,
+17321804291.0,
+17338119651.0,
+17168120675.0,
+17028460707.0,
+17042269571.0,
+17115299475.0,
+17149360899.0,
+17138298723.0,
+17135185347.0,
+17123468147.0,
+17117078803.0,
+17048914451.0,
+17124427475.0,
+17143487107.0,
+17011917923.0,
+16954917267.0,
+16975723025.0,
+16831868417.0,
+16713298273.0,
+16619590513.0,
+16572304513.0,
+16468448236.0,
+16447122658.0,
+16486229901.0,
+16462066288.0,
+16555897767.0,
+16539693022.0,
+16452337622.0,
+16536020819.0,
+16414670023.0,
+16380914089.0,
+16333506460.0,
+16327153942.0,
+16356208723.0,
+16426798990.0,
+16585977326.0,
+16814232884.0,
+16903609574.0,
+16957789405.0,
+17044909290.0,
+17083532400.0,
+17288411760.0,
+17459168420.0,
+17475655667.0,
+17524717328.0,
+17537523382.0,
+17585089318.0,
+17947198646.0,
+18132744518.0,
+18285569206.0,
+18401292031.0,
+19048367215.0,
+19345621999.0,
+19639990751.0,
+19934948767.0,
+20144239775.0,
+20424564160.0,
+20618232591.0,
+20797055084.0,
+20913617147.0,
+21115841835.0,
+21336874059.0,
+21475521771.0,
+21581780075.0,
+21780964891.0,
+22272486587.0,
+22726827739.0,
+23121385259.0,
+23880494523.0,
+24244658875.0,
+24653350603.0,
+25151609003.0,
+25419230331.0,
+25750226574.0,
+26027801166.0,
+26244621294.0,
+26279087326.0,
+26445790642.0,
+26563979138.0,
+26746949794.0,
+26999248562.0,
+27175452562.0,
+27252493346.0,
+27293244146.0,
+27421006674.0,
+27454253458.0,
+27569831666.0,
+27724098434.0,
+27894853938.0,
+28182388098.0,
+28655547810.0,
+29066074130.0,
+29551144002.0,
+29864574674.0,
+30038201170.0,
+30236787298.0,
+30337709010.0,
+30513195778.0,
+30686650610.0,
+30873844818.0,
+31144542530.0,
+31435405826.0,
+31612799026.0,
+31639762829.0,
+31639762829.0,
+33526930317.0
+],
+"sh": [
+3598.18,
+3616.66,
+3620.22,
+3620.44,
+3622.58,
+3621.0,
+3610.79,
+3609.02,
+3613.57,
+3605.63,
+3605.07,
+3609.16,
+3604.61,
+3597.79,
+3592.76,
+3599.53,
+3602.73,
+3603.22,
+3605.23,
+3609.95,
+3609.27,
+3609.2,
+3610.5,
+3607.84,
+3611.43,
+3615.61,
+3619.36,
+3612.85,
+3615.53,
+3617.87,
+3616.88,
+3617.26,
+3613.69,
+3613.02,
+3615.01,
+3611.68,
+3612.17,
+3608.81,
+3607.2,
+3608.0,
+3605.96,
+3606.58,
+3608.32,
+3607.82,
+3607.64,
+3607.94,
+3608.19,
+3610.28,
+3613.15,
+3610.52,
+3610.49,
+3610.21,
+3612.49,
+3611.97,
+3610.04,
+3609.81,
+3610.74,
+3613.07,
+3616.27,
+3614.56,
+3614.71,
+3615.23,
+3615.54,
+3612.64,
+3612.48,
+3612.27,
+3613.08,
+3612.54,
+3611.04,
+3611.16,
+3612.12,
+3613.98,
+3612.91,
+3612.45,
+3613.13,
+3614.32,
+3615.05,
+3613.88,
+3616.67,
+3619.73,
+3621.79,
+3622.27,
+3621.98,
+3624.19,
+3625.89,
+3625.14,
+3624.36,
+3626.52,
+3626.52,
+3625.45,
+3623.85,
+3625.54,
+3627.66,
+3626.48,
+3625.65,
+3628.53,
+3631.56,
+3632.34,
+3630.27,
+3631.18,
+3628.57,
+3627.99,
+3631.63,
+3633.98,
+3637.36,
+3638.42,
+3638.94,
+3640.68,
+3641.97,
+3640.09,
+3641.84,
+3644.37,
+3645.11,
+3647.82,
+3649.17,
+3652.18,
+3651.46,
+3649.55,
+3652.85,
+3655.31,
+3668.74,
+3669.29,
+3667.94,
+3664.75,
+3662.08,
+3663.84,
+3660.12,
+3656.91,
+3658.29,
+3658.81,
+3655.37,
+3653.33,
+3649.9,
+3653.86,
+3652.51,
+3649.66,
+3649.48,
+3652.63,
+3653.4,
+3649.84,
+3647.32,
+3645.95,
+3648.38,
+3646.46,
+3644.84,
+3644.25,
+3643.98,
+3643.09,
+3645.73,
+3645.85,
+3641.8,
+3638.09,
+3639.63,
+3640.0,
+3641.99,
+3642.27,
+3644.84,
+3645.46,
+3646.54,
+3646.38,
+3644.18,
+3644.59,
+3641.81,
+3643.57,
+3643.41,
+3644.3,
+3644.57,
+3645.12,
+3646.38,
+3647.67,
+3647.77,
+3646.18,
+3646.73,
+3645.37,
+3647.96,
+3648.18,
+3646.78,
+3645.81,
+3644.8,
+3646.38,
+3650.83,
+3651.48,
+3651.9,
+3651.5,
+3650.92,
+3654.12,
+3655.65,
+3656.28,
+3654.67,
+3653.91,
+3652.18,
+3651.46,
+3650.97,
+3652.42,
+3653.17,
+3649.94,
+3650.54,
+3652.72,
+3655.23,
+3656.73,
+3659.01,
+3659.65,
+3660.0,
+3661.5,
+3662.95,
+3662.51,
+3662.74,
+3664.3,
+3661.32,
+3659.62,
+3661.19,
+3659.86,
+3665.24,
+3665.71,
+3662.93,
+3663.05,
+3665.08,
+3664.59,
+3664.14,
+3664.97,
+3667.16,
+3667.01,
+3668.06,
+3669.14,
+3669.74,
+3669.43,
+3668.21,
+3667.6,
+3666.0,
+3666.67,
+3667.2,
+3668.37,
+3668.67,
+3667.24,
+3668.99,
+3669.27,
+3669.94,
+3670.14,
+3670.14,
+3674.49
+],
+"shPre": 3606.49,
+"sec": {},
+"src": "東方財富 分時資金流（滬深兩市累計淨額）＋上證分時"
+},
+"secIntra": {},
+"focusMom": {
+"ok": true,
+"v": 16.23,
+"v5": 18.4,
+"date": "2026-11-30",
+"n": 100
+},
+"natTeam": {
+"ok": true,
+"stale": true,
+"data_date": "2026-11-26",
+"price_date": null,
+"scale_yi": 4396.81,
+"ratio_pct": 0.9332,
+"pct250": 79.6,
+"pct120": 100.0,
+"pct500": 39.8,
+"chg5_yi": 387.55,
+"chg5_pct": 9.67,
+"chg20_yi": 1380.61,
+"chg20_pct": 45.77,
+"shares_chg1_yi": 7.2,
+"status_label": "中性",
+"flag": "",
+"spark": {
+"dates": [
+"2026-08-27",
+"2026-08-28",
+"2026-08-31",
+"2026-09-01",
+"2026-09-02",
+"2026-09-03",
+"2026-09-04",
+"2026-09-07",
+"2026-09-08",
+"2026-09-09",
+"2026-09-10",
+"2026-09-11",
+"2026-09-14",
+"2026-09-15",
+"2026-09-16",
+"2026-09-17",
+"2026-09-18",
+"2026-09-21",
+"2026-09-22",
+"2026-09-23",
+"2026-09-24",
+"2026-09-28",
+"2026-09-29",
+"2026-09-30",
+"2026-10-08",
+"2026-10-09",
+"2026-10-12",
+"2026-10-13",
+"2026-10-14",
+"2026-10-15",
+"2026-10-16",
+"2026-10-19",
+"2026-10-20",
+"2026-10-21",
+"2026-10-22",
+"2026-10-23",
+"2026-10-26",
+"2026-10-27",
+"2026-10-28",
+"2026-10-29",
+"2026-10-30",
+"2026-11-02",
+"2026-11-03",
+"2026-11-04",
+"2026-11-05",
+"2026-11-06",
+"2026-11-09",
+"2026-11-10",
+"2026-11-11",
+"2026-11-12",
+"2026-11-13",
+"2026-11-16",
+"2026-11-17",
+"2026-11-18",
+"2026-11-19",
+"2026-11-20",
+"2026-11-23",
+"2026-11-24",
+"2026-11-25",
+"2026-11-26"
+],
+"scale_yi": [
+2039.52,
+2018.76,
+2033.16,
+1999.54,
+1968.96,
+1978.17,
+1991.75,
+2020.43,
+2001.67,
+1992.83,
+1983.84,
+1974.08,
+1964.51,
+1956.32,
+1978.95,
+1966.59,
+1986.19,
+2001.75,
+2014.68,
+2038.39,
+1998.37,
+1966.07,
+1968.53,
+1978.16,
+1956.49,
+1976.5,
+1971.46,
+1984.48,
+1950.98,
+2150.81,
+2290.69,
+2322.87,
+2362.73,
+2380.28,
+2478.59,
+2735.84,
+2934.64,
+2954.96,
+2991.02,
+3016.2,
+3051.44,
+3189.97,
+3462.45,
+3662.18,
+3686.72,
+3646.8,
+3653.07,
+3640.76,
+3633.9,
+3584.34,
+3544.56,
+3610.61,
+3703.77,
+3819.61,
+4009.26,
+4164.8,
+4203.24,
+4194.08,
+4378.65,
+4396.81
+],
+"pct250": [
+8.4,
+10.0,
+8.0,
+8.8,
+8.8,
+7.2,
+8.0,
+8.4,
+13.2,
+9.6,
+10.0,
+11.2,
+11.6,
+13.2,
+9.6,
+16.4,
+9.2,
+10.4,
+12.8,
+19.6,
+22.0,
+22.8,
+21.2,
+21.2,
+22.8,
+22.0,
+25.2,
+25.6,
+27.6,
+26.8,
+30.4,
+31.2,
+31.6,
+32.0,
+32.8,
+34.0,
+41.2,
+42.4,
+42.4,
+44.0,
+45.2,
+46.0,
+47.6,
+48.8,
+50.8,
+52.0,
+51.2,
+52.0,
+51.2,
+50.8,
+50.8,
+50.4,
+52.8,
+55.2,
+58.8,
+76.8,
+78.0,
+78.4,
+79.2,
+79.6
+]
+},
+"error": "價格抓取失敗，沿用既有資料日：東財K線失敗 510300: ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))；騰訊備援失敗：JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+},
+"seesaw": {
+"ok": true,
+"date": "2026-11-27",
+"cy": 2452.521,
+"hl": 11718.46,
+"ratio": 0.2093,
+"pct1500": 38.2,
+"zone": "20-80%",
+"label": "50/50 平衡持有",
+"target_g": 50,
+"target_d": 50,
+"p20": 0.1767,
+"p80": 0.3092,
+"dist20": 18.5,
+"dist80": 47.7,
+"src": "【舊資料：資料日2026-11-27；11/30 的 000922／930955 官網尚未公布，未用估算重算】依 rotation.py 於2026-11-30 17:28 產出之11/27版本；930955為估算值，PE/股息率為舊資料（單一來源，官網公布後可能有小幅差異）",
+"img": "rotation_20261127.png"
+},
+"chinextDiv": {
+"ok": true,
+"date": "2026-11-27",
+"cx": 2443.964,
+"dv": 5483.72,
+"ratio": 0.4457,
+"lo": 0.4,
+"hi": 0.62,
+"in_band": true,
+"action": "維持上次狀態（偏紅利）：創業 30／紅利 70",
+"dist_lo": 11.4,
+"dist_hi": 39.1,
+"src": "【舊資料：資料日2026-11-27；11/30 官網紅利指數未公布，未重算】399006 與 000922 2026-11-27 收盤（騰訊）",
+"pct": 45.9,
+"cond": {
+"ratio_lt_lo": false,
+"pct_lt_plo": false,
+"ratio_gt_hi": false,
+"pct_gt_phi": false
+},
+"confirm": "兩個條件都未達成，不換向",
+"state": "偏紅利",
+"target_g": 30,
+"current_g": 30.0,
+"last_confirm": "2026-08-21",
+"last_switch": "2026-04-14",
+"p20": 0.3778,
+"p80": 0.5774,
+"need_g": 0.3778,
+"need_d": 0.62,
+"dist_g": -15.2,
+"dist_d": 39.1,
+"cx_at_g": 2071.7,
+"ramp": "觸發後分批：每 5 個交易日移 4 個百分點；30/70→70/30 共 10 段、約 50 個交易日（50/50→70/30 為 5 段）",
+"rule": "build_A2 雙重確認（自 2026-11-24 老闆決定）",
+"img": "rotation_20261127.png"
+},
+"kc50Div": {
+"ok": true,
+"date": "2026-11-27",
+"kc": 1346.254,
+"dv": 5483.72,
+"ratio": 0.2455,
+"lo": 0.181,
+"hi": 0.29,
+"pct": 59.2,
+"pct3": 74.2,
+"cond": {
+"ratio_lt_lo": false,
+"pct_lt_plo": false,
+"ratio_gt_hi": false,
+"pct_gt_phi": false
+},
+"confirm": "兩個條件都未達成，不換向",
+"state": "偏紅利",
+"target_g": 30,
+"current_g": 30.0,
+"last_confirm": "2026-09-24",
+"last_switch": "2026-05-07",
+"p20": 0.1808,
+"p80": 0.2896,
+"need_g": 0.1808,
+"dist_g": -26.3,
+"dist_lo": -26.3,
+"dist_hi": 18.1,
+"kc_at_g": 991.5,
+"ramp": "觸發後分批：每 5 個交易日移 4 個百分點；30/70→70/30 共 10 段、約 50 個交易日",
+"rule": "科創紅利比 雙重確認（老闆 2026-11-24 22:30 核准）",
+"caveat": "線 0.181／0.290 用 2020–2026 樣本內 20%／80% 分位定（有偷看）；樣本約 5.9 年、3 個波段；與創業紅利比相關 0.89",
+"action": "維持上次狀態（偏紅利）：科創 30／紅利 70",
+"growth": {
+"lamp": "兩燈都沒亮：輪動不觸發成長端加碼",
+"cy_on": false,
+"kc_on": false,
+"a159915": "不動",
+"t159915": "創業紅利比偏紅利（30/70），159915 不因輪動加碼；既有分批計畫照舊（第三批掛 2.15、跌破 2.08 停加）",
+"a588060": "不動",
+"t588060": "科創紅利比偏紅利（30/70），588060 不因輪動加碼；持有 31,000 份、成本 0.784、收 0.872（+11.2%），不加不減",
+"line": "成長端今日動作：創業板ETF 159915 不動／科創50ETF 588060 不動（兩燈都沒亮：輪動不觸發成長端加碼）",
+"cy_ratio": 0.4457,
+"cy_pct": 45.9,
+"cy_state": "偏紅利",
+"cy_target_g": 30
+},
+"etf": {
+"px": 0.872,
+"date": "2026-11-27",
+"shares": 31000,
+"cost": 0.784,
+"src": "11/30 14:24 截圖"
+},
+"src": "【舊資料：資料日2026-11-27；11/30 官網紅利指數未公布，未重算】000688 與 000922 2026-11-27 收盤（新浪、騰訊）",
+"img": "rotation_20261127.png"
+},
+"fear": {
+"ok": true,
+"date": "2026-11-30",
+"temp": 63.0,
+"band": "警戒",
+"prev": 80.7,
+"prev_date": "2026-11-27",
+"note": "依 3/5 項計算（缺廣度、融資，該兩項不計並重新加權）；已用成分分位加權與擴展百分位重算確認。單一來源（自建恐慌溫度計）。滬深300收盤與新浪／騰訊一致。"
+},
+"baoma": {
+"ok": true,
+"v": 37.9,
+"zone": "偏冷",
+"date": "2026-11-30",
+"comm": 55.0,
+"comm_rel": 20.8,
+"acct": 20.8,
+"acct_m": "2026-10",
+"acct_n": 150.06,
+"missing": []
+},
+"crowd": {
+"ok": true,
+"v": 51.2,
+"zone": "中性",
+"date": "2026-11-30",
+"n": 65,
+"comp": {
+"人氣": 69.8,
+"融資": 31.8,
+"戶數": 48.8
+},
+"top": [
+"青山纸业(600103) 90.6",
+"中国巨石(600176) 90.1",
+"证通电子(002197) 89.3"
+],
+"hp": 1.5,
+"hd": 202
+},
+"etfShares": {
+"ok": false,
+"why": "資料限制：ETF 份額變動（申贖）今日未取得"
+},
+"limits": [
+"北向資金已停止即時披露",
+"兩融餘額未更新至2026-11-30（頁上為2026-11-23，單一來源）",
+"ETF 份額變動（申贖）今日未取得",
+"恐慌溫度今日僅3/5項（缺廣度、融資），數值可能與五項齊全日不同（11/24五項齊全為85.8）",
+"國家隊持倉為舊資料：資料日11/24（份額T+1公布，11/25份額尚未公布）",
+"舊資料：翹翹板B′（399673÷930955）與科創紅利比（000688÷000922）資料日為11/24，11/25的指數官網收盤尚未更新；創業紅利比已用11/25收盤（399006新浪、騰訊一致；000922僅騰訊單一來源）",
+"市場冷熱今日用新浪成交額排行（東財即時榜連線失敗），單一來源",
+"大盤資金流（日K）以東方財富分時累計末值為準（觀點網同數）；個股／行業資金流為東方財富單一來源",
+"個股漲跌家數口徑不同：樂咕樂股567漲／4588跌，Wind 585漲／4925跌，同花順550漲／4888跌；漲停梯隊來自東方財富漲停池",
+"舊資料：兩融為11/23餘額（T+1）；深交所11/24融資餘額已公布但上交所連線失敗，未合計；黃金／離岸人民幣為單一來源",
+"舊資料：寶媽指數開戶熱度為2026年10月（月資料）；缺百度指數、雪球、抖音等來源；社群溫度可靠度低",
+"寶媽熱門股擁擠度：人氣榜為東方財富單一來源；融資T+1、股東戶數為季報（舊資料）；僅為散戶擠爆風險提醒"
+]
+};
+</script>
+<div id="intro"><canvas id="pc"></canvas><div class="it">
+<div class="sub">CHINA A-SHARE DAILY BATTLE REPORT</div><h1 class="gold">A股每日多空戰報</h1><div class="line"></div>
+<div class="sub" id="isub">&nbsp;</div>
+<div class="vs"><span class="b">🐂 多軍</span><span class="s">VS</span><span class="r">🐻 空軍</span></div>
+<div class="verdict" id="iverd"></div><div class="ilist" id="ilist"></div>
+<button id="enter">進入戰情室</button></div></div>
+<div id="dash"><div class="ticker"><div id="tick"></div></div>
+<header><h1 class="gold" style="letter-spacing:.2em;font-size:clamp(26px,5vw,44px)">A股每日多空戰報</h1><div class="mut" id="hd" style="font-size:13px;margin-top:6px"></div></header>
+<div class="verdict rv" id="verdict"></div>
+<div class="grid g6" id="idx"></div>
+<div class="sec"><div class="st gold">市場儀表盤</div><div class="grid g6" id="gauges"></div><div class="grid g2" id="rotCards" style="margin-top:14px"></div><div class="card rv" id="natTeam" style="margin-top:14px"></div></div>
+<div class="sec"><div class="st gold">資金流向</div><div class="grid g2"><div class="card rv"><h3>大盤資金流線（滬深兩市・億元）</h3><svg id="sankey" viewBox="0 0 520 260" width="100%"></svg></div><div class="card rv"><h3>主力／超大單／大單／中單／小單</h3><div id="flowbars"></div><div style="margin-top:14px" id="flowhist"></div></div></div></div>
+<div class="sec"><div class="st gold">分時資金流向 9:30–15:00</div><div class="card rv" id="intraCard"><div class="ibar"><button class="pbtn" id="iplay">▶ 重播</button><span id="ilg"></span><span class="mut" style="margin-left:auto">午休 11:30–13:00 已壓縮｜累計淨額（億元）｜右軸：上證指數</span></div>
+<div class="ichart"><canvas id="ic"></canvas><div class="itip" id="itip"></div></div><div class="isum" id="isum"></div>
+<h3 style="margin-top:16px">熱門板塊 分時主力累計（流入前2／流出前2）</h3><div class="minis" id="minis"></div><div class="mut" id="isrc" style="margin-top:6px"></div></div></div>
+<div class="sec"><div class="st gold">板塊主力資金 TOP10</div>
+<div class="card rv"><div class="ibar"><span class="lg tab on" data-g="ind">行業板塊</span><span class="lg tab off" data-g="con">概念板塊</span><span style="margin-left:auto"></span><span class="lg vw on" data-v="flow">流線圖</span><span class="lg vw off" data-v="bar">長條清單</span></div>
+<div id="secFlow"><svg id="secSvg" viewBox="0 0 1000 560" width="100%"></svg></div>
+<div id="secBar" style="display:none"><div class="grid g2"><div><h3 id="bInT">淨流入 TOP10</h3><div id="bIn"></div></div><div><h3 id="bOutT">淨流出 TOP10</h3><div id="bOut"></div></div></div></div>
+<div class="mut">紅帶＝主力淨流入、綠帶＝淨流出，寬度∝金額；中央金環＝TOP10 流入＋流出合計淨額。來源：東方財富板塊資金流（收盤）</div></div>
+<div class="card rv" id="secIntraCard" style="margin-top:14px"><h3>行業板塊 分時主力累計 9:30–15:00（流入／流出 TOP5）</h3><div class="ibar"><button class="pbtn" id="splay">▶ 重播</button><span id="slg"></span></div>
+<div class="ichart"><canvas id="sc" style="height:400px"></canvas><div class="itip" id="stip"></div></div><div class="mut" id="ssrc"></div></div></div>
+<div class="sec"><div class="st gold">行業板塊熱力圖（面積=成交額 TOP40・顏色=漲跌）</div><div class="card rv"><div class="tm" id="tm"></div></div></div>
+<div class="sec"><div class="st gold">漲停梯隊・情緒</div><div class="grid g2"><div class="card rv"><h3>漲停梯隊（連板高度）</h3><div id="ladder"></div></div><div class="card rv"><h3>漲跌家數分布</h3><svg id="breadth" viewBox="0 0 400 210" width="100%"></svg><div id="bkv"></div></div></div></div>
+<div class="sec"><div class="st gold">熱門個股</div><div class="grid g3"><div class="card rv"><h3>成交額榜</h3><table id="sAmt"></table></div><div class="card rv"><h3>漲幅榜</h3><table id="sUp"></table></div><div class="card rv"><h3>跌幅榜</h3><table id="sDn"></table></div></div></div>
+<div class="sec"><div class="st gold">ETF 戰場</div><div class="grid g2"><div class="card rv"><h3>ETF 主力淨流入 TOP10</h3><div id="eIn"></div></div><div class="card rv"><h3>ETF 主力淨流出 TOP10</h3><div id="eOut"></div></div></div>
+<div class="grid g3"><div class="card rv"><h3>ETF 成交額榜</h3><table id="eAmt"></table></div><div class="card rv"><h3>ETF 漲幅榜</h3><table id="eUp"></table></div><div class="card rv"><h3>ETF 跌幅榜</h3><table id="eDn"></table></div></div><div class="grid g2" id="eShBox" style="margin-top:14px"><div class="card rv"><h3>ETF 份額增加 TOP10（淨申購）</h3><div id="eShIn"></div></div><div class="card rv"><h3>ETF 份額減少 TOP10（淨贖回）</h3><div id="eShOut"></div></div></div><div class="mut" style="margin-top:6px" id="eShNote">註：ETF 資金以東方財富「主力淨流入」口徑排序。</div></div>
+<div class="sec"><div class="st gold">宏觀・跨市場</div><div class="grid g2"><div class="card rv"><h3>匯率／利率／商品／港股</h3><div id="macro"></div></div><div class="card rv"><h3>兩融</h3><div id="margin"></div></div></div></div>
+<div class="sec"><div class="st gold">消息・政策要點</div><div class="card rv"><ul class="news" id="news"></ul></div></div>
+<div class="sec"><div class="st gold">明日展望</div><div class="card rv"><ul id="out"></ul></div></div>
+<footer id="ft"></footer></div>
+<script>
+const $=id=>document.getElementById(id);
+const LIM=m=>'<div class="mut">資料限制：'+m+'</div>';
+const yi=v=>(v/1e8).toLocaleString('en',{maximumFractionDigits:2}),sg=v=>v>=0?'+':'',cl=v=>v>=0?'up':'dn';
+function cnt(el){const to=+el.dataset.v,d=+(el.dataset.d||2),pre=el.dataset.p||'',suf=el.dataset.s||'';let s=performance.now();(function u(t){let k=Math.min(1,(t-s)/1600);k=1-Math.pow(1-k,3);el.textContent=pre+(to*k).toLocaleString('en',{minimumFractionDigits:d,maximumFractionDigits:d})+suf;if(k<1)requestAnimationFrame(u)})(s);setTimeout(()=>el.textContent=pre+to.toLocaleString('en',{minimumFractionDigits:d,maximumFractionDigits:d})+suf,1800)}
+const N=(v,d=2,pre='',suf='',cls='')=>`<span class="cn ${cls}" data-v="${v}" data-d="${d}" data-p="${pre}" data-s="${suf}">0</span>`;
+/* gauge with needle + ticks; p in 0..1 */
+function gauge(title,p,valHtml,note,lo='',hi=''){const ticks=[...Array(21)].map((_,i)=>{const a=Math.PI*(1-i/20),r1=i%5?72:66;return `<line x1="${100+r1*Math.cos(a)}" y1="${105-r1*Math.sin(a)}" x2="${100+78*Math.cos(a)}" y2="${105-78*Math.sin(a)}" stroke="${i%5?'#6b5a26':'#d4af37'}" stroke-width="${i%5?1:2}"/>`}).join('');
+const L=Math.PI*88;return `<div class="card rv" style="text-align:center"><h3>${title}</h3><svg viewBox="0 0 200 130" width="100%"><defs><linearGradient id="gg"><stop offset="0" stop-color="#1fc46b"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#ff3b3b"/></linearGradient></defs>
+<path d="M12 105A88 88 0 0 1 188 105" fill="none" stroke="#1d1a10" stroke-width="10"/><path class="ga" d="M12 105A88 88 0 0 1 188 105" fill="none" stroke="url(#gg)" stroke-width="10" stroke-dasharray="${L}" stroke-dashoffset="${L}" data-o="${L*(1-p)}" style="transition:stroke-dashoffset 2s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 5px #d4af37)"/>${ticks}
+<g class="needle" data-a="${-90+180*p}" style="transform-origin:100px 105px;transform:rotate(-90deg);transition:transform 2s cubic-bezier(.3,1.5,.5,1)"><path d="M97 105L100 34L103 105Z" fill="#f5d77a" style="filter:drop-shadow(0 0 4px #f5d77a)"/></g><circle cx="100" cy="105" r="7" fill="#0a0a0a" stroke="#d4af37" stroke-width="2"/>
+<text x="14" y="124" fill="#6b5a26" font-size="9">${lo}</text><text x="186" y="124" fill="#6b5a26" font-size="9" text-anchor="end">${hi}</text></svg><div class="big" style="font-size:22px;margin-top:-6px">${valHtml}</div><div class="mut">${note||''}</div></div>`}
+function spark(o){const [op,pc,cl,hi,lo]=o,pts=[pc,op,(op+hi)/2,hi,(hi+lo)/2,lo,cl],mn=Math.min(...pts),mx=Math.max(...pts),cy=v=>40-(v-mn)/(mx-mn||1)*34-3;
+const col=cl>=pc?'#ff3b3b':'#1fc46b';return `<svg viewBox="0 0 160 42" width="100%" height="42"><polyline points="${pts.map((v,i)=>`${i*20},${cy(v)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="1.6" class="draw"/>
+<line x1="148" x2="148" y1="${cy(hi)}" y2="${cy(lo)}" stroke="${col}"/><rect x="143" width="10" y="${Math.min(cy(op),cy(cl))}" height="${Math.max(1,Math.abs(cy(op)-cy(cl)))}" fill="${col}"/></svg><div class="mut" style="font-size:9.5px">示意（昨收→開→高→低→收，非分時）＋日K</div>`}
+function bars(el,arr,key='main',extra=r=>`${sg(r.pct)}${r.pct}%`){const mx=Math.max(...arr.map(r=>Math.abs(r[key])));
+$(el).innerHTML=arr.map(r=>`<div class="bar" title="${r.n} 漲跌 ${r.pct}%"><span>${r.n}</span><i class="gb" data-w="${Math.abs(r[key])/mx*100}" style="background:linear-gradient(90deg,${r[key]>=0?'#7a1a1a,#ff3b3b':'#0d5a33,#1fc46b'});box-shadow:0 0 8px ${r[key]>=0?'#ff3b3b55':'#1fc46b55'}"></i><span class="${cl(r[key])}">${sg(r[key])}${yi(r[key])}億</span></div><div class="mut" style="margin:-4px 0 2px 102px">${extra(r)}</div>`).join('')}
+function tbl(el,arr,etf){$(el).innerHTML='<tr><th>名稱</th><th>現價</th><th>漲跌</th><th>成交(億)</th></tr>'+arr.map(r=>`<tr><td>${r.n}<span class="mut"> ${r.c}</span></td><td>${r.p}</td><td class="${cl(r.pct)}">${sg(r.pct)}${r.pct}%</td><td>${yi(r.amt)}</td></tr>`).join('')}
+function treemap(el,items){const W=$(el).clientWidth||1200,H=380,tot=items.reduce((a,b)=>a+b.amt,0);let out='';
+(function lay(list,x0,y0,w,h){if(!list.length)return;if(list.length==1){const r=list[0];const t=Math.max(-4,Math.min(4,r.pct))/4;const col=t>=0?`rgba(${120+t*135|0},30,30,${.45+t*.5})`:`rgba(20,${120-t*90|0},70,${.45-t*.5})`;
+out+=`<div style="left:${x0}px;top:${y0}px;width:${w}px;height:${h}px;background:${col};animation-delay:${(Math.random()*.8).toFixed(2)}s" title="${r.n} ${r.pct}% 成交${yi(r.amt)}億"><b>${r.n}</b><br>${sg(r.pct)}${r.pct}%</div>`;return}
+const s=list.reduce((a,b)=>a+b.amt,0);let acc=0,i=0;while(i<list.length-1&&acc+list[i].amt<s/2){acc+=list[i].amt;i++}if(i==0){acc=list[0].amt;i=1}const f=acc/s;
+if(w>=h){lay(list.slice(0,i),x0,y0,w*f,h);lay(list.slice(i),x0+w*f,y0,w*(1-f),h)}else{lay(list.slice(0,i),x0,y0,w,h*f);lay(list.slice(i),x0,y0+h*f,w,h*(1-f))}})([...items].sort((a,b)=>b.amt-a.amt),0,0,W,H);$(el).innerHTML=out}
+function sankey(){if(!DATA.mktFlow){$('sankey').parentNode.innerHTML='<h3>大盤資金流線</h3><div class="mut">資料限制：東方財富資金流介面今日連線失敗，兩市主力／大單資金流今日未取得，不以舊資料替代。</div>';return}const f=DATA.mktFlow,src=[['超大單',f.xl],['大單',f.large],['中單',f.mid],['小單',f.small]],mx=Math.max(...src.map(s=>Math.abs(s[1])));let s='<defs><filter id="gl"><feGaussianBlur stdDeviation="2"/></filter></defs>';
+src.forEach(([n,v],i)=>{const y=35+i*60,w=4+Math.abs(v)/mx*26,col=v>=0?'#ff3b3b':'#1fc46b',d=v>=0?`M110 ${y} C260 ${y},260 130,400 130`:`M400 130 C260 130,260 ${y},110 ${y}`;
+s+=`<path d="${d}" stroke="${col}" stroke-opacity=".25" stroke-width="${w}" fill="none"/><path id="p${i}" d="${d}" stroke="${col}" stroke-width="1.5" stroke-dasharray="6 10" fill="none"><animate attributeName="stroke-dashoffset" from="160" to="0" dur="2s" repeatCount="indefinite"/></path>`;
+for(let k=0;k<5;k++)s+=`<circle r="${2+w/12}" fill="${col}" filter="url(#gl)"><animateMotion dur="${2.4+i*.3}s" begin="${k*.5}s" repeatCount="indefinite"><mpath href="#p${i}"/></animateMotion></circle>`;
+s+=`<rect x="6" y="${y-16}" width="100" height="32" rx="6" fill="#16130a" stroke="#d4af3766"/><text x="14" y="${y-2}" fill="#f5d77a" font-size="12">${n}</text><text x="14" y="${y+12}" fill="${col}" font-size="12" font-weight="700">${sg(v)}${yi(v)}億</text>`});
+s+=`<circle cx="455" cy="130" r="52" fill="#16130a" stroke="#d4af37" stroke-width="2"/><circle cx="455" cy="130" r="60" fill="none" stroke="#d4af3766" stroke-dasharray="4 6"><animateTransform attributeName="transform" type="rotate" from="0 455 130" to="360 455 130" dur="12s" repeatCount="indefinite"/></circle><text x="455" y="122" text-anchor="middle" fill="#f5d77a" font-size="13">主力淨額</text><text x="455" y="144" text-anchor="middle" fill="${f.main>=0?'#ff3b3b':'#1fc46b'}" font-size="17" font-weight="800">${sg(f.main)}${yi(f.main)}億</text>`;
+$('sankey').innerHTML=s+`<text x="6" y="255" fill="#6b5a26" font-size="10">紅＝流入、綠＝流出；粒子方向示意資金進出（${f.date}，${f.src}）</text>`}
+function renderNatTeam(){const n=DATA.natTeam||{},el=$('natTeam');if(!el)return;
+if(!n.ok){el.innerHTML='<h3>國家隊持倉（300ETF規模占比）</h3>'+LIM('國家隊持倉今日未取得')+'<div class="mut">'+(n.why||'')+'</div>';return}
+const lab=n.status_label||'中性',flag=n.flag||'';
+const labCls=lab.includes('進場')?'up':lab.includes('撤出')?'dn':'';
+const labStyle=labCls?('class="'+labCls+'" style="font-weight:800"'):'class="gold" style="font-weight:800"';
+const flagHtml=flag?(' <span class="'+(flag==='偏高'?'up':'dn')+'" style="font-size:14px">'+flag+'</span>'):'';
+const fmtChg=(yi,pct)=>{if(yi==null||pct==null)return '—';return '<span class="'+cl(yi)+'">'+sg(yi)+Number(yi).toLocaleString('en',{maximumFractionDigits:2})+' 億（'+sg(pct)+Number(pct).toFixed(2)+'%）</span>'};
+const sp=n.spark||{},ys=sp.scale_yi||[];let spark='';
+if(ys.length>2){const w=320,h=56,mn=Math.min(...ys),mx=Math.max(...ys),X=i=>i/(ys.length-1)*w,Y=v=>h-6-((v-mn)/(mx-mn||1))*(h-12);
+const pts=ys.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
+spark='<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="56" style="display:block" aria-label="規模走勢"><polyline points="'+pts+'" fill="none" stroke="#f5d77a" stroke-width="1.6"/><circle cx="'+X(ys.length-1).toFixed(1)+'" cy="'+Y(ys[ys.length-1]).toFixed(1)+'" r="2.5" fill="#f5d77a"/></svg><div class="mut">近 '+ys.length+' 日規模（億）　'+mn.toFixed(0)+' → '+ys[ys.length-1].toFixed(0)+'</div>'}
+const staleNote=(n.stale||(n.price_date&&n.data_date&&n.price_date!==n.data_date))?('｜最新行情日 '+(n.price_date||'—')+' 份額尚未公布'):'';
+const sh=n.shares_chg1_yi==null?'—':(sg(n.shares_chg1_yi)+Number(n.shares_chg1_yi).toFixed(2)+' 億份');
+const sub250=[n.pct120!=null?('120日 '+Number(n.pct120).toFixed(1)+'%'):'',n.pct500!=null?('500日 '+Number(n.pct500).toFixed(1)+'%'):''].filter(Boolean).join('｜');
+el.innerHTML='<h3>國家隊持倉（300ETF規模占比）</h3><div class="grid g6" style="margin-top:4px">'
++'<div><div class="mut">規模</div><div class="big" style="font-size:24px">'+N(n.scale_yi,2,'',' 億')+'</div></div>'
++'<div><div class="mut">占比</div><div class="big" style="font-size:24px">'+N(n.ratio_pct,3,'','%')+'</div></div>'
++'<div><div class="mut">250日分位</div><div class="big" style="font-size:24px">'+N(n.pct250,1,'','%')+'</div><div><span '+labStyle+'>'+lab+'</span>'+flagHtml+'</div>'+(sub250?'<div class="mut">'+sub250+'</div>':'')+'</div>'
++'<div><div class="mut">5日變動</div><div style="font-size:15px;font-weight:700;margin-top:6px">'+fmtChg(n.chg5_yi,n.chg5_pct)+'</div></div>'
++'<div><div class="mut">20日變動</div><div style="font-size:15px;font-weight:700;margin-top:6px">'+fmtChg(n.chg20_yi,n.chg20_pct)+'</div></div>'
++'<div>'+spark+'</div></div>'
++'<div class="mut" style="margin-top:8px">資料日 '+n.data_date+'（份額通常 T+1 公布）'+staleNote+'｜份額日增 '+sh+'｜標的 510300＋510310＋510330，未納入 159919｜流通市值為東財代理（單一來源）</div>'}
+
+
+function renderRotCards(){const el=$('rotCards');if(!el)return;
+const sw=DATA.seesaw||{},cd=DATA.chinextDiv||{},kc=DATA.kc50Div||{};
+const card=(ok,title,body,why)=>{if(!ok)return `<div class="card rv"><h3>${title}</h3><div class="tbd">資料未更新</div><div class="mut">${why||''}</div></div>`;return `<div class="card rv"><h3>${title}</h3>${body}</div>`};
+let swBody='';
+if(sw.ok){
+  const lab=sw.label||'';
+  swBody=`<div class="big" style="font-size:28px;margin:4px 0 2px">${N(sw.ratio,4)}</div>
+  <div class="gold" style="font-weight:800">${lab||sw.zone||''}</div>
+  <div class="kv"><span>1500日分位</span><span>${Number(sw.pct1500).toFixed(1)}%（${sw.zone||''}）</span></div>
+  <div class="kv"><span>目標權重</span><span>創業板50ETF 159949 ${sw.target_g}% ／ 紅利低波ETF 515100 ${sw.target_d}%</span></div>
+  <div class="kv"><span>距20%分位線（比值 ${Number(sw.p20).toFixed(4)}）</span><span>約 ${sg(sw.dist20)}${Number(sw.dist20).toFixed(1)}%</span></div>
+  <div class="kv"><span>距80%分位線（比值 ${Number(sw.p80).toFixed(4)}）</span><span>約 ${Number(sw.dist80).toFixed(1)}%</span></div>
+  <div class="mut" style="margin-top:8px">資料日 ${sw.date}｜創業板50 399673 ${Number(sw.cy).toFixed(3)} ÷ 紅利低波100 930955 ${Number(sw.hl).toFixed(2)}｜${sw.src||''}${sw.img?('｜<a style="color:#d4af37" href="'+sw.img+'">輪動圖</a>'):''}</div>`;
+}
+let cdBody='';
+if(cd.ok && cd.pct!=null && cd.cond){
+  const c=cd.cond, mk=b=>b?'<span class="up" style="font-weight:800">● 達成</span>':'<span class="mut">○ 未達</span>';
+  const tg=Number(cd.target_g), st=cd.state||'';
+  cdBody=`<div style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin:4px 0 2px"><div class="big" style="font-size:28px">${N(cd.ratio,4)}</div><div class="gold" style="font-size:18px;font-weight:800">5年(1260日)分位 ${Number(cd.pct).toFixed(1)}%</div></div>
+  <div class="gold" style="font-weight:800">${cd.action||''}</div>
+  <div class="mut">雙重確認：${cd.confirm||''}</div>
+  <div class="kv"><span>轉偏創業①比值 &lt; ${Number(cd.lo).toFixed(2)}</span><span>${mk(c.ratio_lt_lo)}（比值須 ${((Number(cd.lo)/Number(cd.ratio)-1)*100).toFixed(1)}%）</span></div>
+  <div class="kv"><span>轉偏創業②分位 &lt; 20%</span><span>${mk(c.pct_lt_plo)}（需比值 ≤ 約 ${Number(cd.p20).toFixed(4)}）</span></div>
+  <div class="kv"><span>轉偏紅利①比值 &gt; ${Number(cd.hi).toFixed(2)}</span><span>${mk(c.ratio_gt_hi)}（比值須 +${Number(cd.dist_hi).toFixed(1)}%）</span></div>
+  <div class="kv"><span>轉偏紅利②分位 &gt; 80%</span><span>${mk(c.pct_gt_phi)}（需比值 ≥ 約 ${Number(cd.p80).toFixed(4)}）</span></div>
+  <div class="kv"><span>雙重觸發轉創業臨界比值</span><span class="gold" style="font-weight:800">約 ${Number(cd.need_g).toFixed(4)}（較今日 ${Number(cd.dist_g).toFixed(1)}%${cd.cx_at_g?`；000922 不動時 399006 約 ${Number(cd.cx_at_g).toLocaleString('en-US',{maximumFractionDigits:0})}`:''}）</span></div>
+  <div class="kv"><span>目前配置</span><span>${st}：創業 ${tg}%／紅利 ${100-tg}%（上次確認 ${cd.last_confirm||''}）</span></div>
+  <div class="mut" style="margin-top:6px">${cd.ramp||''}</div>
+  <div class="mut" style="margin-top:8px">規則：${cd.rule||'雙重確認'}；區間內＝維持上次狀態，不是 50/50｜資料日 ${cd.date}｜創業板指 399006 ${Number(cd.cx).toFixed(2)} ÷ 中證紅利 000922 ${Number(cd.dv).toFixed(2)}｜${cd.src||''}｜分位臨界線依前 1259 日估算</div>`;
+}else if(cd.ok){
+  const bandOk=!!cd.in_band;
+  cdBody=`<div class="big" style="font-size:28px;margin:4px 0 2px">${N(cd.ratio,4)}</div>
+  <div class="gold" style="font-weight:800">${cd.action||''}（${bandOk?'位於':'偏離'} ${Number(cd.lo).toFixed(2)}–${Number(cd.hi).toFixed(2)} 帶）</div>
+  <div class="kv"><span>距下沿 ${Number(cd.lo).toFixed(2)}</span><span>約 ${sg(cd.dist_lo)}${Number(cd.dist_lo).toFixed(1)}%</span></div>
+  <div class="kv"><span>距上沿 ${Number(cd.hi).toFixed(2)}</span><span>約 ${Number(cd.dist_hi).toFixed(1)}%</span></div>
+  <div class="mut" style="margin-top:8px">資料日 ${cd.date}｜創業板指 399006 ${Number(cd.cx).toFixed(2)} ÷ 中證紅利 000922 ${Number(cd.dv).toFixed(2)}｜${cd.src||''}</div>`;
+}
+let kcBody='';
+if(kc.ok && kc.cond){
+  const c=kc.cond, mk=b=>b?'<span class="up" style="font-weight:800">● 達成</span>':'<span class="mut">○ 未達</span>';
+  const tg=Number(kc.target_g);
+  kcBody=`<div style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin:4px 0 2px"><div class="big" style="font-size:28px">${N(kc.ratio,4)}</div><div class="gold" style="font-size:18px;font-weight:800">擴張分位 ${Number(kc.pct).toFixed(1)}%</div><div class="mut">3年(756日)分位 ${Number(kc.pct3).toFixed(1)}%（並列）</div></div>
+  <div class="gold" style="font-weight:800">${kc.action||''}</div>
+  <div class="mut">雙重確認：${kc.confirm||''}</div>
+  <div class="kv"><span>轉偏科創①比值 &lt; ${Number(kc.lo).toFixed(3)}</span><span>${mk(c.ratio_lt_lo)}（比值須 ${Number(kc.dist_lo).toFixed(1)}%）</span></div>
+  <div class="kv"><span>轉偏科創②擴張分位 &lt; 20%</span><span>${mk(c.pct_lt_plo)}（需比值 ≤ 約 ${Number(kc.p20).toFixed(4)}）</span></div>
+  <div class="kv"><span>轉偏紅利①比值 &gt; ${Number(kc.hi).toFixed(3)}</span><span>${mk(c.ratio_gt_hi)}（比值須 +${Number(kc.dist_hi).toFixed(1)}%）</span></div>
+  <div class="kv"><span>轉偏紅利②擴張分位 &gt; 80%</span><span>${mk(c.pct_gt_phi)}（需比值 ≥ 約 ${Number(kc.p80).toFixed(4)}）</span></div>
+  <div class="kv"><span>雙重觸發轉科創臨界比值</span><span class="gold" style="font-weight:800">約 ${Number(kc.need_g).toFixed(4)}（較今日 ${Number(kc.dist_g).toFixed(1)}%${kc.kc_at_g?`；000922 不動時 000688 約 ${Number(kc.kc_at_g).toLocaleString('en-US',{maximumFractionDigits:0})}`:''}）</span></div>
+  <div class="kv"><span>目前配置</span><span>${kc.state||''}：科創 ${tg}%／紅利 ${100-tg}%（換向起點 ${kc.last_switch||''}，上次確認 ${kc.last_confirm||''}）</span></div>
+  <div class="mut" style="margin-top:6px">${kc.ramp||''}</div>
+  <div class="mut" style="margin-top:6px;color:#d4af37">⚠ ${kc.caveat||''}</div>
+  <div class="mut" style="margin-top:8px">規則：${kc.rule||''}；區間內＝維持上次狀態｜資料日 ${kc.date}｜科創50 000688 ${Number(kc.kc).toFixed(2)} ÷ 中證紅利 000922 ${Number(kc.dv).toFixed(2)}｜${kc.src||''}</div>`;
+}
+let gBody='';
+const G=kc.ok?(kc.growth||null):null;
+if(G){
+  const col=a=>a.startsWith('分批加')?'up':(a.startsWith('分批減')?'dn':'');
+  gBody=`<div class="card rv" style="grid-column:1/-1;border-color:#d4af37"><h3>成長端今日動作</h3>
+  <div class="gold" style="font-size:18px;font-weight:800;margin:4px 0">成長端今日動作：創業板ETF 159915 <span class="${col(G.a159915)}">${G.a159915}</span>／科創50ETF 588060 <span class="${col(G.a588060)}">${G.a588060}</span></div>
+  <div class="gold" style="font-weight:800">${G.lamp}</div>
+  <div class="kv"><span>創業板ETF 159915（看創業紅利比 A2）</span><span>${G.t159915}</span></div>
+  <div class="kv"><span>科創50ETF 588060（看科創紅利比）</span><span>${G.t588060}</span></div>
+  <div class="mut" style="margin-top:6px">分配規則：創業比偏創業→159915 分批；科創比偏科創→588060 分批；兩個都亮→成長部位兩檔各半（雙燈齊亮，把握較高）；只亮一個→只動該檔（單燈）。非投資建議。</div></div>`;
+}
+el.innerHTML=card(!!cd.ok,'創業紅利比 A2 雙重確認（399006 ÷ 000922）',cdBody,cd.why)+card(!!kc.ok,'科創紅利比 雙重確認（000688 ÷ 000922）',kcBody,kc.why)+gBody+card(!!sw.ok,'翹翹板 B′（399673 ÷ 930955）',swBody,sw.why)}
+
+function render(){const I=DATA.idx;let h='';
+for(const [n,o] of Object.entries(I)){const [op,pc,c2,hi,lo,amt]=o,ch=c2-pc,pct=ch/pc*100,k=cl(ch);
+h+=`<div class="card rv"><h3>${n}</h3><div class="big ${k}">${N(c2)}</div><div class="${k}">${sg(ch)}${ch.toFixed(2)}（${sg(pct)}${pct.toFixed(2)}%）</div>${spark(o)}<div class="mut">開 ${op.toFixed(2)}／高 ${hi.toFixed(2)}／低 ${lo.toFixed(2)}<br>昨收 ${pc.toFixed(2)}・成交 ${yi(amt)} 億</div></div>`}
+$('idx').innerHTML=h;
+const sh=I["上證指數"],sp=(sh[2]-sh[1])/sh[1]*100,downs=Object.values(I).filter(o=>o[2]<o[1]).length,b=DATA.breadth;
+$('verdict').innerHTML=(sp<0?'<b class="dn">空軍勝</b>':'<b class="up">多軍勝</b>')+`<div class="gold" style="font-size:15px;letter-spacing:.1em">六大指數 ${sp<0?downs+'/6 收跌':(6-downs)+'/6 收漲'}｜上證 ${sp.toFixed(2)}%｜${b.up} 漲 : ${b.down} 跌｜${DATA.tagline||''}</div>`;
+const ratio=b.up/(b.up+b.down),zbr=b.zb/(b.zt+b.zb),f=DATA.mktFlow,tv=DATA.turnover;
+$('gauges').innerHTML=gauge('上漲家數佔比',ratio,N(ratio*100,1,'','%'),`${b.up} 漲／${b.down} 跌／${b.flat} 平`,'0%','100%')
++gauge('兩市成交額',tv.total/2.5e12,N(tv.total/1e12,2,'','兆'),`較前日 ${yi(tv.chg)} 億（縮量）`,'0','2.5兆')
++gauge('市場活躍度（情緒）',b.activity/100,N(b.activity,2,'','%'),'活躍度＝上漲家數／（漲＋跌＋平）','冷','熱')+(()=>{const fr=DATA.fear||{};if(!fr.ok)return '';const note='前一交易日 '+fr.prev_date+' 為 '+fr.prev+(fr.note?('｜'+fr.note):'');return gauge('恐慌溫度（恐貪指數）',fr.temp/100,N(fr.temp,1)+'【'+fr.band+'】',note,'平靜','恐慌');})()+(()=>{const bm=DATA.baoma||{};if(!bm.ok)return gauge('寶媽指數（散戶過熱）',0,'<span class="tbd">資料限制：寶媽指數今日未取得</span>','','冰點','過熱');const note='社群溫度 '+bm.comm+'（四大股吧，可靠度 '+bm.comm_rel+'%）＋開戶熱度 '+bm.acct+'（'+bm.acct_m+' 新開戶 '+bm.acct_n+' 萬）｜高＝散戶過熱，只能當參考';return gauge('寶媽指數（散戶過熱）',bm.v/100,N(bm.v,1)+'【'+bm.zone+'】',note,'冰點','過熱');})()+(()=>{const cw=DATA.crowd||{};if(!cw.ok)return gauge('寶媽熱門股擁擠度',0,'<span class="tbd">資料限制：擁擠度今日未取得</span>','','冷清','擁擠');const c=cw.comp||{};const note=cw.n+' 檔（人氣榜前50＋升溫板塊＋手動）｜近 '+cw.hd+' 日分位 '+cw.hp+'%｜人氣 '+c['人氣']+'・融資 '+c['融資']+'・戶數 '+c['戶數']+'｜最擁擠：'+(cw.top||[]).join('、')+'｜風險警示，不當買點';return gauge('寶媽熱門股擁擠度',cw.v/100,N(cw.v,1)+'【'+cw.zone+'】',note,'冷清','擁擠');})()
++(f?gauge('主力資金淨額',.5+f.main/4e10,`<span class="dn">${N(f.main/1e8,2,'','億')}</span>`,'滬深兩市（東方財富口徑）','-200億','+200億'):'')
++gauge('炸板率',zbr,N(zbr*100,1,'','%'),`漲停 ${b.zt}（真實 ${b.ztReal}）／炸板 ${b.zb}／跌停 ${b.dt}`,'0%','100%')
++(()=>{const m=DATA.focusMom||{},NOTE='冰點＝分批布局參考，非抄底信號；成交額前100檔近20日平均漲跌';
+if(!m.ok)return gauge('市場冷熱（焦點股動量）',0,'<span class="tbd">資料限制：焦點股動量今日未取得</span>',NOTE,'-20%','+40%');
+const v=m.v,z=v<0?['冰點','dn']:v<10?['偏冷','dn']:v<=25?['正常','']:['偏熱','up'],p=Math.max(0,Math.min(1,(v+20)/60));
+return gauge('市場冷熱（焦點股動量）',p,`<span class="${z[1]}">${N(v,1,v>=0?'+':'','%')}</span> <span style="font-size:15px">${z[0]}</span>`,`資料日 ${m.date}｜${NOTE}`,'-20%','+40%')})();
+renderRotCards();
+renderNatTeam();
+sankey();
+const fs=f?[['主力淨額',f.main],['超大單',f.xl],['大單',f.large],['中單',f.mid],['小單',f.small]]:[];const fm=Math.max(...fs.map(a=>Math.abs(a[1])));
+$('flowbars').innerHTML=fs.map(([n,v])=>`<div class="bar"><span>${n}</span><i class="gb" data-w="${Math.abs(v)/fm*100}" style="background:linear-gradient(90deg,${v>=0?'#7a1a1a,#ff3b3b':'#0d5a33,#1fc46b'})"></i><span class="${cl(v)}">${sg(v)}${yi(v)}億</span></div>`).join('');
+$('flowhist').innerHTML=(DATA.mktFlowHist.length?'<div class="mut" style="margin-bottom:4px">近 3 日主力淨額</div>':'<div class="mut">資料限制：大盤資金流今日未取得</div>')+DATA.mktFlowHist.map(([d,v])=>`<div class="kv"><span>${d}</span><span class="${cl(v)}">${sg(v)}${yi(v)} 億</span></div>`).join('');
+initSec();bars('eIn',DATA.etfIn,'main',r=>`${r.c}｜${sg(r.pct)}${r.pct}%｜成交 ${yi(r.amt)} 億`);bars('eOut',DATA.etfOut,'main',r=>`${r.c}｜${sg(r.pct)}${r.pct}%｜成交 ${yi(r.amt)} 億`);
+tbl('sAmt',DATA.stkAmt);tbl('sUp',DATA.stkUp);tbl('sDn',DATA.stkDn);tbl('eAmt',DATA.etfAmt);tbl('eUp',DATA.etfUp);tbl('eDn',DATA.etfDn);
+(function(){const S=DATA.etfShares||{},box=$('eShBox'),note=$('eShNote');
+if(!S.ok){if(box)box.style.display='none';if(note)note.textContent='註：ETF 資金以東方財富「主力淨流入」口徑排序。'+(S.why?(' '+S.why):'');return;}
+const mx=Math.max(...[...(S.top_in||[]),...(S.top_out||[])].map(r=>Math.abs(r.chg_yi)),0.01);
+const row2=(r)=>`<div class="bar"><span>${r.n}<span class="mut"> ${r.c}</span></span><i class="gb" data-w="${Math.abs(r.chg_yi)/mx*100}" style="background:linear-gradient(90deg,${r.chg_yi>=0?'#7a1a1a,#ff3b3b':'#0d5a33,#1fc46b'})"></i><span class="${cl(r.chg_yi)}">${sg(r.chg_yi)}${Number(r.chg_yi).toFixed(2)} 億份（${sg(r.chg_pct)}${Number(r.chg_pct).toFixed(2)}%）</span></div><div class="mut" style="margin:-2px 0 6px 0">今日 ${Number(r.shares_yi).toFixed(2)} 億份</div>`;
+if($('eShIn'))$('eShIn').innerHTML=(S.top_in||[]).map(row2).join('')||LIM('無淨申購資料');
+if($('eShOut'))$('eShOut').innerHTML=(S.top_out||[]).map(row2).join('')||LIM('無淨贖回資料');
+if(note)note.textContent='註：ETF 資金以東方財富「主力淨流入」口徑排序。份額變動資料日 '+S.data_date+'（較 '+S.prev_date+'；正值淨申購、負值淨贖回）。'+(S.src_short||'')+(S.cross?(' '+S.cross):'')+(S.gap?(' '+S.gap):'');
+})();
+
+const g={};DATA.ladder.forEach(r=>(g[r.lb]=g[r.lb]||[]).push(r));
+$('ladder').innerHTML=Object.keys(g).sort((a,b)=>b-a).map(k=>`<div class="lad"><div class="h ${k>1?'gold':''}">${k}連板<div class="mut">${g[k].length} 檔</div></div><div>${g[k].map(r=>`<span class="chip" title="${r.ind}">${r.n}<span class="mut"> ${r.ind}</span></span>`).join('')}</div></div>`).join('')+`<div class="mut" style="margin-top:6px">最高連板：${Math.max(...DATA.ladder.map(r=>r.lb))} 板｜來源：東方財富漲停股池</div>`;
+const bd=[['漲停',b.zt,'#ff3b3b'],['上漲',b.up,'#c0392b'],['平盤',b.flat,'#d4af37'],['下跌',b.down,'#16a35b'],['跌停',b.dt,'#1fc46b']],bm=Math.max(...bd.map(a=>a[1]));
+$('breadth').innerHTML=bd.map(([n,v,col],i)=>{const hh=v/bm*150;return `<rect x="${20+i*76}" y="${170-hh}" width="50" height="${hh}" fill="${col}" rx="3" style="transform-origin:0 170px;transform:scaleY(0);transition:transform 1.4s ${i*.1}s" class="gy"/><text x="${45+i*76}" y="${164-hh}" fill="#f5d77a" text-anchor="middle" font-size="13">${v}</text><text x="${45+i*76}" y="190" fill="#a89a6a" text-anchor="middle" font-size="12">${n}</text>`}).join('');
+$('bkv').innerHTML=`<div class="kv"><span>真實漲停（非一字）</span><span>${b.ztReal}</span></div><div class="kv"><span>炸板數／炸板率</span><span>${b.zb}／${(zbr*100).toFixed(1)}%</span></div><div class="kv"><span>停牌</span><span>${b.halt}</span></div><div class="mut">${b.src}</div>`;
+treemap('tm',DATA.heat);
+$('macro').innerHTML=Object.entries(DATA.ext).map(([n,[v,p,c2]])=>`<div class="kv"><span>${n}</span><span class="${cl(c2)}">${v}（${sg(c2)}${c2}${n.includes('國債')?'':'，'+sg(p)+p+'%'}）</span></div>`).join('')+'<div class="mut">來源：東方財富行情（港股／上金所 Au99.99／中債10Y／離岸人民幣），21:30 前後擷取</div>';
+const m=DATA.margin;if(!m||m.ok===false){$('margin').innerHTML=LIM('兩融餘額今日未取得')+(m&&m.note?('<div class="mut">'+m.note+'</div>'):'')}else{$('margin').innerHTML=`<div class="kv"><span>兩融餘額（滬＋深）</span><span class="gold" style="font-weight:800">${(m.sse+m.szse).toLocaleString('en',{maximumFractionDigits:2})} 億</span></div><div class="kv"><span>上交所</span><span>${m.sse.toLocaleString()} 億</span></div><div class="kv"><span>深交所</span><span>${m.szse.toLocaleString()} 億</span></div><div class="mut">${m.note||''}</div>`;}
+$('news').innerHTML=DATA.news.map(([a,b2])=>`<li><b>${a}</b>：${b2}</li>`).join('')+'<li class="mut">來源：新浪財經／四川在線、財新、東方財富 ETF 日報、第一財經、財聯社</li>';
+$('out').innerHTML=DATA.outlook.map(s=>`<li>${s}</li>`).join('');
+const tk=Object.entries(I).map(([n,o])=>{const p=(o[2]-o[1])/o[1]*100;return `<span>${n} <b class="${cl(p)}">${o[2].toFixed(2)} ${sg(p)}${p.toFixed(2)}%</b></span>`}).concat(Object.entries(DATA.ext).map(([n,[v,p]])=>`<span>${n} <b class="${cl(p)}">${v} ${sg(p)}${p}%</b></span>`),DATA.stkAmt.map(r=>`<span>${r.n} <b class="${cl(r.pct)}">${r.p} ${sg(r.pct)}${r.pct}%</b></span>`)).join('<span class="gold">◆</span>');
+$('tick').innerHTML=tk+'<span class="gold">◆</span>'+tk;
+$('hd').textContent=DATA.date+' 收盤版 ｜ 資料：東方財富・新浪財經・騰訊行情・中證指數・樂咕樂股・財聯社・上交所／深交所ETF份額';
+$('ft').innerHTML=`生成時間：${DATA.generated}<br>${(DATA.limits&&DATA.limits.length)?'資料限制：'+DATA.limits.join('；')+'<br>':''}「示意／估算」為推算值，非官方數據。<br>免責聲明：本戰報僅供資訊參考，不構成任何投資建議；投資有風險，入市須謹慎。`}
+
+/* ===== 分時資金流 ===== */
+const ID=DATA.intraday;let IS={k:1,on:{main:1,xl:1,large:1,mid:1,small:1,sh:1},hover:-1,anim:0};
+const SER=[['main','主力','#f5d77a'],['xl','超大單','#ff7a45'],['large','大單','#ff4d8d'],['mid','中單','#5fb3ff'],['small','小單','#b48cff'],['sh','上證指數','#ffffff']];
+function initIntra(){if(!ID||!ID.t||!ID.t.length){$('intraCard').innerHTML='<h3>分時資金流向</h3>'+LIM('分時資金流向今日未取得');return}
+$('ilg').innerHTML=SER.map(([k,n,c])=>`<span class="lg" data-k="${k}"><i style="background:${c}"></i>${n}</span>`).join(' ');
+document.querySelectorAll('.lg').forEach(e=>e.onclick=()=>{IS.on[e.dataset.k]^=1;e.classList.toggle('off');drawI()});
+$('iplay').onclick=playI;const cv=$('ic');cv.onmousemove=ev=>{const r=cv.getBoundingClientRect(),g=geo();let i=Math.round((ev.clientX-r.left-g.L)/g.dx);IS.hover=i>=0&&i<ID.t.length?i:-1;drawI()};cv.onmouseleave=()=>{IS.hover=-1;drawI();$('itip').style.display='none'};
+const m=ID.main,mx=Math.max(...m),mn=Math.min(...m),y=v=>(v/1e8).toFixed(2),n=ID.t.length-1;
+const sh=ID.sh.filter(v=>v!=null);
+$('isum').innerHTML=[['主力收盤累計',m[n]],['主力日內高點',mx,ID.t[m.indexOf(mx)]],['主力日內低點',mn,ID.t[m.indexOf(mn)]],['超大單',ID.xl[n]],['大單',ID.large[n]],['中單',ID.mid[n]],['小單',ID.small[n]]].map(([a,v,tm])=>`<div><div class="mut">${a}${tm?'｜'+tm:''}</div><b class="${cl(v)}">${sg(v)}${y(v)} 億</b></div>`).join('')+(sh.length?`<div><div class="mut">上證高／低</div><b>${Math.max(...sh).toFixed(2)}／${Math.min(...sh).toFixed(2)}</b></div>`:'');
+$('isrc').textContent='資料來源：'+ID.src+'；板塊為東方財富行業板塊分時主力淨額。';
+$('minis').innerHTML=Object.entries(ID.sec).map(([k,s],i)=>`<div><div style="font-size:12px">${k} <b class="${cl(s.main.at(-1))}">${sg(s.main.at(-1))}${y(s.main.at(-1))} 億</b> <span class="mut">${s.dir=='in'?'流入榜':'流出榜'}</span></div><canvas id="mini${i}"></canvas></div>`).join('')||LIM('熱門板塊分時今日未取得');
+playI()}
+function geo(){const cv=$('ic'),W=cv.clientWidth,H=cv.clientHeight;return{W,H,L:58,R:62,Tp:16,B:30,dx:(W-120)/(ID.t.length-1)}}
+function playI(){IS.k=0;cancelAnimationFrame(IS.anim);const s=performance.now();(function f(t){IS.k=Math.min(1,(t-s)/4500);drawI();drawMinis();if(IS.k<1)IS.anim=requestAnimationFrame(f)})(s);setTimeout(()=>{if(IS.k<1){IS.k=1;drawI();drawMinis()}},6000)}
+function drawI(){const cv=$('ic'),dpr=devicePixelRatio||1,g=geo();cv.width=g.W*dpr;cv.height=g.H*dpr;const c=cv.getContext('2d');c.scale(dpr,dpr);
+const ks=['main','xl','large','mid','small'].filter(k=>IS.on[k]);let all=ks.flatMap(k=>ID[k]);if(!all.length)all=[0];const mx=Math.max(0,...all),mn=Math.min(0,...all),pad=(mx-mn)*.08||1;
+const Y=v=>g.Tp+(mx+pad-v)/(mx-mn+2*pad)*(g.H-g.Tp-g.B),X=i=>g.L+i*g.dx,n=ID.t.length,end=Math.max(1,Math.floor(IS.k*(n-1)));
+const shv=ID.sh.filter(v=>v!=null),smx=Math.max(...shv),smn=Math.min(...shv),sp=(smx-smn)*.1||1,SY=v=>g.Tp+(smx+sp-v)/(smx-smn+2*sp)*(g.H-g.Tp-g.B);
+c.font='11px sans-serif';c.strokeStyle='#2a2617';c.fillStyle='#8a8068';
+for(let j=0;j<=5;j++){const v=mn-pad+(mx-mn+2*pad)*j/5,yy=Y(v);c.beginPath();c.moveTo(g.L,yy);c.lineTo(g.W-g.R,yy);c.stroke();c.textAlign='right';c.fillText((v/1e8).toFixed(0),g.L-6,yy+4);if(shv.length){c.textAlign='left';const sv=smn-sp+(smx-smn+2*sp)*(5-j)/5;c.fillText(sv.toFixed(0),g.W-g.R+6,SY(sv)+4)}}
+c.textAlign='center';['09:31','10:30','11:30','13:01','14:00','15:00'].forEach(tm=>{const i=ID.t.indexOf(tm);if(i>=0){c.textAlign=tm=='11:30'?'right':tm=='13:01'?'left':'center';c.fillText(tm=='13:01'?'13:00':tm=='09:31'?'09:30':tm,X(i)+(tm=='11:30'?-4:tm=='13:01'?4:0),g.H-10);}});
+const lb=ID.t.indexOf('11:30');if(lb>=0){c.strokeStyle='#d4af3766';c.setLineDash([3,4]);c.beginPath();c.moveTo(X(lb)+g.dx/2,g.Tp);c.lineTo(X(lb)+g.dx/2,g.H-g.B);c.stroke();c.setLineDash([]);c.fillStyle='#6b5a26';c.fillText('午休',X(lb)+g.dx/2,g.Tp+10)}
+c.strokeStyle='#d4af3788';c.beginPath();c.moveTo(g.L,Y(0));c.lineTo(g.W-g.R,Y(0));c.stroke();
+if(IS.on.main){c.save();c.beginPath();c.rect(0,0,g.W,Y(0));c.clip();fillA(c,ID.main,X,Y,end,'rgba(255,59,59,.28)');c.restore();c.save();c.beginPath();c.rect(0,Y(0),g.W,g.H);c.clip();fillA(c,ID.main,X,Y,end,'rgba(31,196,107,.28)');c.restore()}
+SER.forEach(([k,nm,col])=>{if(!IS.on[k])return;const arr=ID[k],yf=k=='sh'?SY:Y;if(k=='sh'&&!shv.length)return;c.strokeStyle=col;c.lineWidth=k=='main'?2.6:k=='sh'?1.2:1.4;c.globalAlpha=k=='sh'?.55:1;if(k=='sh')c.setLineDash([4,3]);c.shadowColor=col;c.shadowBlur=k=='main'?10:4;
+c.beginPath();let st=0;for(let i=0;i<=end;i++){if(arr[i]==null)continue;st?c.lineTo(X(i),yf(arr[i])):(c.moveTo(X(i),yf(arr[i])),st=1)}c.stroke();c.setLineDash([]);c.globalAlpha=1;
+const hv=arr[end];if(hv!=null&&k!='sh'){const hx=X(end),hy=yf(hv),pr=(Date.now()/300)%1;c.fillStyle=col;c.shadowBlur=20;c.beginPath();c.arc(hx,hy,k=='main'?5:3.5,0,7);c.fill();c.globalAlpha=1-pr;c.beginPath();c.arc(hx,hy,4+pr*12,0,7);c.strokeStyle=col;c.stroke();c.globalAlpha=1;
+for(let p=0;p<6;p++){const j=Math.max(0,end-((Date.now()/40+p*17+k.length*7)%60|0));if(arr[j]==null)continue;c.globalAlpha=.6;c.beginPath();c.arc(X(j),yf(arr[j]),1.6,0,7);c.fill()}c.globalAlpha=1}c.shadowBlur=0});
+const i=IS.hover,tip=$('itip');if(i>=0&&IS.k>=1){const hx=X(i);c.strokeStyle='#d4af37';c.setLineDash([4,3]);c.beginPath();c.moveTo(hx,g.Tp);c.lineTo(hx,g.H-g.B);c.stroke();
+if(IS.on.main){const hy=Y(ID.main[i]);c.beginPath();c.moveTo(g.L,hy);c.lineTo(g.W-g.R,hy);c.stroke()}c.setLineDash([]);
+tip.innerHTML=`<b class="gold">${ID.t[i]}</b><br>`+SER.filter(s=>IS.on[s[0]]).map(([k,nm,col])=>{const v=ID[k][i];return v==null?'':`<span style="color:${col}">●</span> ${nm}：<b class="${k=='sh'?'':cl(v)}">${k=='sh'?v.toFixed(2)+'（'+sg(v-ID.shPre)+((v-ID.shPre)/ID.shPre*100).toFixed(2)+'%）':sg(v)+(v/1e8).toFixed(2)+' 億'}</b>`}).join('<br>');
+tip.style.display='block';tip.style.left=Math.min(hx+14,g.W-tip.offsetWidth-4)+'px';tip.style.top='20px'}else tip.style.display='none';
+if(IS.k>=1&&!IS.idle){IS.idle=1;(function lp(){if(IS.k>=1){if(IS.hover<0)drawI();setTimeout(()=>requestAnimationFrame(lp),60)}else IS.idle=0})()}}
+function fillA(c,a,X,Y,end,col){c.fillStyle=col;c.beginPath();c.moveTo(X(0),Y(0));for(let i=0;i<=end;i++)c.lineTo(X(i),Y(a[i]));c.lineTo(X(end),Y(0));c.closePath();c.fill()}
+function drawMinis(){Object.values(ID.sec||{}).forEach((s,ix)=>{const cv=$('mini'+ix);if(!cv)return;const W=cv.clientWidth,H=cv.clientHeight,d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;const c=cv.getContext('2d');c.scale(d,d);
+const a=s.main,mx=Math.max(0,...a),mn=Math.min(0,...a),Y=v=>6+(mx-v)/((mx-mn)||1)*(H-12),X=i=>i*(W/(a.length-1)),end=Math.floor(IS.k*(a.length-1)),col=a.at(-1)>=0?'#ff3b3b':'#1fc46b';
+c.strokeStyle='#d4af3755';c.beginPath();c.moveTo(0,Y(0));c.lineTo(W,Y(0));c.stroke();c.fillStyle=col+'33';c.beginPath();c.moveTo(0,Y(0));for(let i=0;i<=end;i++)c.lineTo(X(i),Y(a[i]));c.lineTo(X(end),Y(0));c.fill();
+c.strokeStyle=col;c.lineWidth=1.6;c.shadowColor=col;c.shadowBlur=8;c.beginPath();for(let i=0;i<=end;i++)i?c.lineTo(X(i),Y(a[i])):c.moveTo(0,Y(a[0]));c.stroke();c.fillStyle=col;c.beginPath();c.arc(X(end),Y(a[end]),3,0,7);c.fill()})}
+
+/* ===== 板塊流線 ===== */
+let SG='ind',SV='flow';
+function initSec(){document.querySelectorAll('.tab').forEach(e=>e.onclick=()=>{SG=e.dataset.g;document.querySelectorAll('.tab').forEach(x=>{x.classList.toggle('on',x==e);x.classList.toggle('off',x!=e)});drawSec()});
+document.querySelectorAll('.vw').forEach(e=>e.onclick=()=>{SV=e.dataset.v;document.querySelectorAll('.vw').forEach(x=>{x.classList.toggle('on',x==e);x.classList.toggle('off',x!=e)});$('secFlow').style.display=SV=='flow'?'':'none';$('secBar').style.display=SV=='bar'?'':'none';drawSec()});drawSec();setTimeout(initSI,400)}
+function drawSec(){const IN=DATA[SG+'In'],OUT=DATA[SG+'Out'],nm=SG=='ind'?'行業':'概念';$('bInT').textContent=nm+' 淨流入 TOP10';$('bOutT').textContent=nm+' 淨流出 TOP10';bars('bIn',IN);bars('bOut',OUT);
+if(SV=='bar'){setTimeout(()=>document.querySelectorAll('#secBar .gb').forEach(e=>e.style.width=e.dataset.w+'%'),50);return}
+const mx=Math.max(...IN.concat(OUT).map(r=>Math.abs(r.main))),cx=500,cy=280,net=IN.concat(OUT).reduce((a,r)=>a+r.main,0);let s='<defs><filter id="sgl"><feGaussianBlur stdDeviation="2"/></filter></defs>';
+const lane=(arr,side)=>arr.forEach((r,i)=>{const y=32+i*52,w=3+Math.abs(r.main)/mx*22,inn=side<0,col=inn?'#ff3b3b':'#1fc46b',x0=inn?190:810,ex=inn?cx-70:cx+70,ey=cy-60+i*13.3,id=SG+side+i;
+const d=inn?`M${x0} ${y} C${x0+170} ${y},${ex-130} ${ey},${ex} ${ey}`:`M${ex} ${ey} C${ex+130} ${ey},${x0-170} ${y},${x0} ${y}`;
+s+=`<path d="${d}" stroke="${col}" stroke-opacity=".22" stroke-width="${w}" fill="none" stroke-linecap="round"><animate attributeName="stroke-opacity" values=".12;.32;.12" dur="${3+i*.2}s" repeatCount="indefinite"/></path><path id="${id}" d="${d}" stroke="${col}" stroke-width="1.3" fill="none" stroke-dasharray="1000" stroke-dashoffset="1000"><animate attributeName="stroke-dashoffset" from="1000" to="0" dur="1.4s" begin="${i*.08}s" fill="freeze"/></path>`;
+const np=2+Math.round(Math.abs(r.main)/mx*4);for(let k=0;k<np;k++)s+=`<circle r="${1.5+w/10}" fill="${col}" filter="url(#sgl)"><animateMotion dur="${2.2+i*.15}s" begin="${(k/np*2.2).toFixed(2)}s" repeatCount="indefinite"><mpath href="#${id}"/></animateMotion></circle>`;
+const bx=inn?6:814;s+=`<rect x="${bx}" y="${y-20}" width="180" height="40" rx="7" fill="#16130a" stroke="${col}66"/><text x="${bx+10}" y="${y-3}" fill="#f5d77a" font-size="13">${r.n}</text><text x="${bx+170}" y="${y-3}" fill="${r.pct>=0?'#ff3b3b':'#1fc46b'}" font-size="11" text-anchor="end">${sg(r.pct)}${r.pct}%</text><text x="${bx+10}" y="${y+13}" fill="${col}" font-size="13" font-weight="700">${sg(r.main)}${yi(r.main)} 億</text>`});
+lane(IN,-1);lane(OUT,1);
+s+=`<circle cx="${cx}" cy="${cy}" r="70" fill="#16130a" stroke="#d4af37" stroke-width="2.5" style="filter:drop-shadow(0 0 14px #d4af37aa)"/><circle cx="${cx}" cy="${cy}" r="82" fill="none" stroke="#d4af3788" stroke-dasharray="3 7"><animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="14s" repeatCount="indefinite"/></circle><circle cx="${cx}" cy="${cy}" r="92" fill="none" stroke="#f5d77a44" stroke-width="1" stroke-dasharray="40 20"><animateTransform attributeName="transform" type="rotate" from="360 ${cx} ${cy}" to="0 ${cx} ${cy}" dur="22s" repeatCount="indefinite"/></circle>
+<text x="${cx}" y="${cy-22}" text-anchor="middle" fill="#a89a6a" font-size="13">${nm} TOP10 合計淨額</text><text x="${cx}" y="${cy+8}" text-anchor="middle" fill="${net>=0?'#ff3b3b':'#1fc46b'}" font-size="24" font-weight="800">${sg(net)}${yi(net)}億</text>
+<text x="${cx}" y="${cy+32}" text-anchor="middle" fill="#ff3b3b" font-size="11">流入 ${sg(1)}${yi(IN.reduce((a,r)=>a+r.main,0))}</text><text x="${cx}" y="${cy+48}" text-anchor="middle" fill="#1fc46b" font-size="11">流出 ${yi(OUT.reduce((a,r)=>a+r.main,0))}</text>`;
+$('secSvg').innerHTML=s}
+/* ===== 板塊分時 ===== */
+const SI=DATA.secIntra||{},SK=Object.keys(SI),PAL=['#ff3b3b','#ff7a45','#ffb347','#ff4d8d','#f5d77a','#1fc46b','#3ee0a0','#5fb3ff','#2ac9c9','#9be15d'];let SS={k:1,on:{},hover:-1,anim:0};
+function initSI(){if(!SK.length){$('secIntraCard').innerHTML+=LIM('行業板塊分時今日未取得');return}const ins=SK.filter(k=>SI[k].dir=='in'),outs=SK.filter(k=>SI[k].dir=='out');SK.forEach(k=>{SS.on[k]=1;SI[k].col=SI[k].dir=='in'?PAL[ins.indexOf(k)]:PAL[5+outs.indexOf(k)]});
+$('slg').innerHTML=SK.map(k=>`<span class="lg" data-k="${k}"><i style="background:${SI[k].col}"></i>${k}</span>`).join(' ');
+document.querySelectorAll('#slg .lg').forEach(e=>e.onclick=()=>{SS.on[e.dataset.k]^=1;e.classList.toggle('off');drawSI()});$('splay').onclick=playSI;
+const cv=$('sc');cv.onmousemove=ev=>{const r=cv.getBoundingClientRect(),g=geoS();let i=Math.round((ev.clientX-r.left-g.L)/g.dx);SS.hover=i>=0&&i<g.n?i:-1;drawSI()};cv.onmouseleave=()=>{SS.hover=-1;drawSI()};
+const miss=[...DATA.indIn.slice(0,5),...DATA.indOut.slice(0,5)].map(r=>r.n).filter(n=>!SI[n]);$('ssrc').textContent='來源：東方財富行業板塊分時主力淨額（累計）'+(miss.length?'；未取得：'+miss.join('、')+'（略過，不補值）':'');playSI();
+(function lp(){if(SS.k>=1&&SS.hover<0)drawSI();setTimeout(()=>requestAnimationFrame(lp),70)})()}
+function geoS(){const cv=$('sc'),W=cv.clientWidth,H=cv.clientHeight,n=SI[SK[0]].t.length;return{W,H,n,L:58,R:20,Tp:16,B:30,dx:(W-78)/(n-1)}}
+function playSI(){SS.k=0;cancelAnimationFrame(SS.anim);const s=performance.now();(function f(t){SS.k=Math.min(1,(t-s)/4500);drawSI();if(SS.k<1)SS.anim=requestAnimationFrame(f)})(s);setTimeout(()=>{SS.k=1;drawSI()},6000)}
+function drawSI(){const cv=$('sc'),d=devicePixelRatio||1,g=geoS();cv.width=g.W*d;cv.height=g.H*d;const c=cv.getContext('2d');c.scale(d,d);const ks=SK.filter(k=>SS.on[k]);
+const all=ks.flatMap(k=>SI[k].main).concat([0]),mx=Math.max(...all),mn=Math.min(...all),pad=(mx-mn)*.08||1,Y=v=>g.Tp+(mx+pad-v)/(mx-mn+2*pad)*(g.H-g.Tp-g.B),X=i=>g.L+i*g.dx,end=Math.max(1,Math.floor(SS.k*(g.n-1))),tt=SI[SK[0]].t;
+c.font='11px sans-serif';c.strokeStyle='#2a2617';c.fillStyle='#8a8068';for(let j=0;j<=5;j++){const v=mn-pad+(mx-mn+2*pad)*j/5,yy=Y(v);c.beginPath();c.moveTo(g.L,yy);c.lineTo(g.W-g.R,yy);c.stroke();c.textAlign='right';c.fillText((v/1e8).toFixed(0),g.L-6,yy+4)}
+['09:31','10:30','11:30','13:01','14:00','15:00'].forEach(tm=>{const i=tt.indexOf(tm);if(i<0)return;c.textAlign=tm=='11:30'?'right':tm=='13:01'?'left':'center';c.fillText(tm=='13:01'?'13:00':tm=='09:31'?'09:30':tm,X(i)+(tm=='11:30'?-4:tm=='13:01'?4:0),g.H-10)});
+const lb=tt.indexOf('11:30');if(lb>=0){c.strokeStyle='#d4af3766';c.setLineDash([3,4]);c.beginPath();c.moveTo(X(lb)+g.dx/2,g.Tp);c.lineTo(X(lb)+g.dx/2,g.H-g.B);c.stroke();c.setLineDash([]);c.textAlign='center';c.fillStyle='#6b5a26';c.fillText('午休',X(lb)+g.dx/2,g.Tp+10)}
+c.strokeStyle='#d4af3788';c.beginPath();c.moveTo(g.L,Y(0));c.lineTo(g.W-g.R,Y(0));c.stroke();
+ks.forEach((k,ki)=>{const a=SI[k].main,col=SI[k].col;c.strokeStyle=col;c.lineWidth=1.8;c.shadowColor=col;c.shadowBlur=8;c.beginPath();for(let i=0;i<=end&&i<a.length;i++)i?c.lineTo(X(i),Y(a[i])):c.moveTo(X(0),Y(a[0]));c.stroke();
+const e=Math.min(end,a.length-1),hx=X(e),hy=Y(a[e]),pr=(Date.now()/300+ki*.1)%1;c.fillStyle=col;c.shadowBlur=18;c.beginPath();c.arc(hx,hy,4,0,7);c.fill();c.globalAlpha=1-pr;c.beginPath();c.arc(hx,hy,4+pr*10,0,7);c.stroke();
+for(let p=0;p<5;p++){const j=Math.max(0,e-((Date.now()/40+p*15+ki*9)%55|0));c.globalAlpha=.55;c.beginPath();c.arc(X(j),Y(a[j]),1.5,0,7);c.fill()}c.globalAlpha=1;c.shadowBlur=0;
+if(SS.k>=1){c.font='11px sans-serif';c.textAlign='right';c.fillText(k,hx-8,hy-6)}});
+const i=SS.hover,tip=$('stip');if(i>=0&&SS.k>=1){const hx=X(i);c.strokeStyle='#d4af37';c.setLineDash([4,3]);c.beginPath();c.moveTo(hx,g.Tp);c.lineTo(hx,g.H-g.B);c.stroke();c.setLineDash([]);
+tip.innerHTML=`<b class="gold">${tt[i]}</b><br>`+ks.map(k=>[k,SI[k].main[i]]).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span style="color:${SI[k].col}">●</span> ${k}：<b class="${cl(v)}">${sg(v)}${(v/1e8).toFixed(2)} 億</b>`).join('<br>');tip.style.display='block';tip.style.left=Math.min(hx+14,g.W-tip.offsetWidth-4)+'px';tip.style.top='20px'}else tip.style.display='none'}
+function animate(root){root.querySelectorAll('.cn:not(.done)').forEach(e=>{e.classList.add('done');cnt(e)});root.querySelectorAll('.gb').forEach(e=>e.style.width=e.dataset.w+'%');
+root.querySelectorAll('.ga').forEach(e=>e.style.strokeDashoffset=e.dataset.o);root.querySelectorAll('.needle').forEach(e=>e.style.transform=`rotate(${e.dataset.a}deg)`);root.querySelectorAll('.gy').forEach(e=>e.style.transform='scaleY(1)')}
+let ENTERED=0;function enter(){if(ENTERED)return;ENTERED=1;$('dash').classList.add('on');render();setTimeout(initIntra,300);
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('show');animate(en.target);io.unobserve(en.target)}}),{threshold:.08}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%6)*70+'ms';io?io.observe(el):(el.classList.add('show'),animate(el))});
+/* 保險：2.5 秒後全部顯示，避免內容卡在隱藏 */
+setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>{el.classList.add('show');animate(el)}),2500)}
+const _ix=DATA.idx,_sh=_ix['上證指數'],_ch=_sh[2]-_sh[1];const iv=$('iverd');iv.textContent=(_ch<0?'空軍勝 ▼ ':'多軍勝 ▲ ')+(_ch>=0?'+':'')+_ch.toFixed(2)+'（上證 '+(_ch/_sh[1]*100).toFixed(2)+'%）';if(_ch<0)iv.classList.add('bear');
+$('isub').textContent=DATA.date.replace(/-/g,' / ').replace('（',' （')+' 收盤版';
+$('ilist').innerHTML=Object.entries(_ix).map(([n,o])=>{const p=(o[2]-o[1])/o[1]*100;return `<span>${n} <b class="${p>=0?'u':'d'}">${o[2].toFixed(2)} ${p>=0?'+':''}${p.toFixed(2)}%</b></span>`}).join('');
+/* 黑金進場動畫 Kit：IntroKit.init({autoMs, onEnter}) */
+window.IntroKit=(function(){
+function particles(cv){const x=cv.getContext('2d'),P=[];let run=true;
+ const rs=()=>{cv.width=innerWidth;cv.height=innerHeight};rs();addEventListener('resize',rs);
+ const N=innerWidth<600?70:140;
+ for(let i=0;i<N;i++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.3,v:Math.random()*.6+.2,a:Math.random()});
+ (function f(){if(!run)return;x.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.y-=p.v;p.a+=.02;if(p.y<0)p.y=cv.height;x.fillStyle=`rgba(232,196,90,${.4+.4*Math.sin(p.a)})`;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});requestAnimationFrame(f)})();
+ return()=>run=false}
+function counters(root){root.querySelectorAll('.cnt').forEach(e=>{const v=+e.dataset.v,d=+(e.dataset.d||0),t0=performance.now();(function s(t){const k=Math.min(1,(t-t0)/1800),q=1-Math.pow(1-k,3);e.textContent=(v*q).toLocaleString('en',{minimumFractionDigits:d,maximumFractionDigits:d});if(k<1)requestAnimationFrame(s)})(t0)})}
+function gauge(el,val,label,lo='空',hi='多'){/* val 0-100 */el.innerHTML=`<defs><linearGradient id="g${el.id}"><stop offset="0" stop-color="var(--dn)"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="var(--up)"/></linearGradient></defs><path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="url(#g${el.id})" stroke-width="14" stroke-linecap="round"/><text x="16" y="116" fill="#a89566" font-size="9">${lo}</text><text x="174" y="116" fill="#a89566" font-size="9">${hi}</text><g class="nd" style="transform-origin:100px 100px;transform:rotate(-90deg);transition:transform 2s cubic-bezier(.3,1.6,.5,1)"><line x1="100" y1="100" x2="100" y2="32" stroke="#f7e7a1" stroke-width="3"/><circle cx="100" cy="100" r="6" fill="#d4af37"/></g><text x="100" y="82" text-anchor="middle" fill="#f7e7a1" font-size="13" font-weight="bold">${label}</text>`;setTimeout(()=>el.querySelector('.nd').style.transform=`rotate(${(val-50)*1.8}deg)`,300)}
+function init(o={}){const I=document.getElementById('intro'),M=document.getElementById('m'),stop=particles(document.getElementById('pc'));let done=false;
+ function enter(){if(done)return;done=true;I.classList.add('hide');setTimeout(stop,1000);M&&M.classList.add('on');
+  document.querySelectorAll('.c').forEach((c,i)=>setTimeout(()=>c.classList.add('in'),i*(o.stagger||90)));counters(document);o.onEnter&&o.onEnter()}
+ document.getElementById('enter').onclick=enter;if(o.autoMs!==0)setTimeout(enter,o.autoMs||7000);return{enter}}
+return{init,gauge,counters}})();
+
+const IK=IntroKit.init({autoMs:7000,stagger:90,onEnter:enter});
+if(location.hash=='#dash'){document.getElementById('intro').style.transition='none';IK.enter()}
+</script><section id="fear" style="max-width:980px;margin:30px auto;padding:20px;background:#111;border:1px solid #8a6d1c;border-radius:12px;color:#f5d77a"><h2 style="color:#d4af37">恐慌溫度與進出場</h2><pre style="white-space:pre-wrap;font-size:13px;line-height:1.55;font-family:inherit">══ A股恐慌溫度計 2026-11-30 收盤 ══
+溫度 63.0 / 100【警戒】  前一交易日(2026-11-27) 80.7   (依 3/5 項計算;缺:廣度、融資,該項不計並重新加權)
+  回撤18.7%(分位71) | 波動20.5(分位58) | 廣度 缺 | 放量 1.37倍(近5日未下跌,不計入=0分) | 融資 缺
+  最近一次五項齊全:2026-11-27 溫度 80.7
+訊號:≥70 ✘  ≥80 ✘  ≥90 ✘
+  最近一次≥80:2026-11-27(80.7);本輪訊號首日:2026-10-22(已持續 39 天)
+
+【進場規則】兩套並行,互不取代。均為:溫度≥80(新一輪,30日內重覆不算新訊號) → 次日收盤一次買入加碼部位(想溫和:+1/+5/+10日三批,約多付1%成本);底倉不動。
+  舊規則(維持):ETF自身近12月分紅殖利率≥4.3%(另列上一完整年度口徑對照)。
+  規則C(新增觸發):追蹤指數還原近12月股息率 ≥ 截至當日的擴張80分位。近5年滾動80分位為C5參考線,不作為觸發。指數序列缺則該檔C欄改回4.3%並標明。
+ 561580 央企紅利ETF華泰柏瑞
+   現價 1.288(兩源一致(騰訊/新浪))
+   【ETF自身配息】近12月分紅 0.0750 → 殖利率 5.82% ✔ | 買回線(4.3%) 1.744 | 5%線 1.500 | 減碼線(3.8%) 1.974
+   2025年度分紅 0.0950 → 殖利率 7.38% ✔ | 年度口徑買回線 2.209 / 減碼線 2.500
+   配息節奏 0.0600（月配節奏0.0050×12）→ 節奏殖利率 4.66%
+   舊規則判定:兩種口徑都≥4.3% → 殖利率達標
+   【規則C】追蹤 000825 央企紅利 還原近12月 4.42%（截至2026-11-27）
+      擴張80分位門檻 4.56%（當日分位77%）  指數殖利率條件 ✘  規則C(含溫度) ✘未達
+      C5參考 近5年滾動80分位門檻 5.14%（當日分位51%）  ✘  規則C5(含溫度) ✘（只作參考,不觸發）
+      節奏殖利率到位價（對C門檻4.56%）1.316；對舊門檻4.3%為 1.395
+   → 舊規則:本輪訊號進行中(首日 2026-10-22),規則上仍可進場(最佳點已過)
+   → 規則C:本輪訊號進行中,但規則C未達 → 不依C進場
+ 515180 紅利ETF易方達
+   現價 1.353(兩源一致(騰訊/新浪))
+   【ETF自身配息】近12月分紅 0.0610 → 殖利率 4.51% ✔ | 買回線(4.3%) 1.419 | 5%線 1.220 | 減碼線(3.8%) 1.605
+   2025年度分紅 0.0610 → 殖利率 4.51% ✔ | 年度口徑買回線 1.419 / 減碼線 1.605
+   配息節奏 0.0610（近一次年配0.0610）→ 節奏殖利率 4.51%
+   舊規則判定:兩種口徑都≥4.3% → 殖利率達標
+   【規則C】追蹤 000922 中證紅利 還原近12月 4.37%（截至2026-11-27）
+      擴張80分位門檻 4.65%（當日分位71%）  指數殖利率條件 ✘  規則C(含溫度) ✘未達
+      C5參考 近5年滾動80分位門檻 5.48%（當日分位18%）  ✘  規則C5(含溫度) ✘（只作參考,不觸發）
+      節奏殖利率到位價（對C門檻4.65%）1.312；對舊門檻4.3%為 1.419
+   → 舊規則:本輪訊號進行中(首日 2026-10-22),規則上仍可進場(最佳點已過)
+   → 規則C:本輪訊號進行中,但規則C未達 → 不依C進場
+ 515080 中證紅利ETF招商
+   現價 1.544(兩源一致(騰訊/新浪))
+   【ETF自身配息】近12月分紅 0.0700 → 殖利率 4.53% ✔ | 買回線(4.3%) 1.628 | 5%線 1.400 | 減碼線(3.8%) 1.842
+   2025年度分紅 0.0650 → 殖利率 4.21% ✘ | 年度口徑買回線 1.512 / 減碼線 1.711
+   配息節奏 0.0700（近4次合計0.0700）→ 節奏殖利率 4.53%
+   舊規則判定:僅近12月口徑達標、年度口徑未達 → 規則(回測口徑)可進,保守則等年度口徑也達標
+   【規則C】追蹤 000922 中證紅利 還原近12月 4.37%（截至2026-11-27）
+      擴張80分位門檻 4.65%（當日分位71%）  指數殖利率條件 ✘  規則C(含溫度) ✘未達
+      C5參考 近5年滾動80分位門檻 5.48%（當日分位18%）  ✘  規則C5(含溫度) ✘（只作參考,不觸發）
+      節奏殖利率到位價（對C門檻4.65%）1.505；對舊門檻4.3%為 1.628
+   → 舊規則:本輪訊號進行中(首日 2026-10-22),規則上仍可進場(最佳點已過)
+   → 規則C:本輪訊號進行中,但規則C未達 → 不依C進場
+ 159307 紅利低波100ETF博時
+   現價 1.053(兩源一致(騰訊/新浪))
+   【ETF自身配息】近12月分紅 0.0486 → 殖利率 4.62% ✔ | 買回線(4.3%) 1.130 | 5%線 0.972 | 減碼線(3.8%) 1.279
+   2025年度分紅 0.0495 → 殖利率 4.70% ✔ | 年度口徑買回線 1.151 / 減碼線 1.303
+   配息節奏 0.0486（近4次合計0.0486）→ 節奏殖利率 4.62%
+   舊規則判定:兩種口徑都≥4.3% → 殖利率達標
+   【規則C】追蹤 930955 紅利低波100 還原近12月 4.67%（截至2026-11-27）
+      擴張80分位門檻 4.50%（當日分位87%）  指數殖利率條件 ✔  規則C(含溫度) ✘未達
+      C5參考 近5年滾動80分位門檻 4.95%（當日分位49%）  ✘  規則C5(含溫度) ✘（只作參考,不觸發）
+      節奏殖利率到位價（對C門檻4.50%）1.080；對舊門檻4.3%為 1.130
+   → 舊規則:本輪訊號進行中(首日 2026-10-22),規則上仍可進場(最佳點已過)
+   → 規則C:本輪訊號進行中,但規則C未達 → 不依C進場
+ 510880 紅利ETF華泰柏瑞(長歷史對照)
+   現價 3.373(兩源一致(騰訊/新浪))
+   【ETF自身配息】近12月分紅 0.1430 → 殖利率 4.24% ✘ | 買回線(4.3%) 3.326 | 5%線 2.860 | 減碼線(3.8%) 3.763
+   2025年度分紅 0.1420 → 殖利率 4.21% ✘ | 年度口徑買回線 3.302 / 減碼線 3.737
+   配息節奏 0.1430（近一次年配0.1430）→ 節奏殖利率 4.24%
+   舊規則判定:兩種口徑都&lt;4.3% → 殖利率未達標
+   【規則C】追蹤 000015 上證紅利 還原近12月 4.40%（截至2026-11-27）
+      擴張80分位門檻 5.23%（當日分位60%）  指數殖利率條件 ✘  規則C(含溫度) ✘未達
+      C5參考 近5年滾動80分位門檻 6.23%（當日分位5%）  ✘  規則C5(含溫度) ✘（只作參考,不觸發）
+      節奏殖利率到位價（對C門檻5.23%）2.733；對舊門檻4.3%為 3.326
+   → 舊規則:本輪訊號進行中,但殖利率&lt;4.3% → 不進場
+   → 規則C:本輪訊號進行中,但規則C未達 → 不依C進場
+
+【出場規則】只針對加碼部位:獲利+10%賣出,或持有滿250個交易日賣出;不設停損;底倉(五糧液/云南白藥/華能等及既有紅利底倉)永久持有
+ 561580 央企紅利ETF華泰柏瑞:現價 1.288;若今日加碼,止盈價≈1.417(+10%)。(加碼成本未設定:見 positions.example.json)
+ 515180 紅利ETF易方達:現價 1.353;若今日加碼,止盈價≈1.488(+10%)。(加碼成本未設定:見 positions.example.json)
+ 515080 中證紅利ETF招商:現價 1.544;若今日加碼,止盈價≈1.698(+10%)。(加碼成本未設定:見 positions.example.json)
+ 159307 紅利低波100ETF博時:現價 1.053;若今日加碼,止盈價≈1.158(+10%)。(加碼成本未設定:見 positions.example.json)
+ 提醒:溫度&lt;20/30 賣出、漲10%後回檔8%停利、殖利率≤3.8%減碼等出場法,回測表現較差,不採用(殖利率3.8%減碼線僅作參考上限)。
+
+【參考】股債利差／期貨升貼水（只供觀察，不影響舊規則與規則C的進出場判定）
+  中國10年期國債殖利率 1.5972%（2026-11-27）
+    來源：中債官網 1.5972%（2026-11-27）；東方財富 1.5972%（2026-11-27）；中國貨幣網未能取到有效紀錄。兩源在2026-11-27交叉核對一致（差距0.00個基點）
+    白話：兩個來源的最新值對得上，這筆國債殖利率可以採用。
+  【主指標】滬深300 000300 盈利收益率口徑（盈利收益率＝1／滾動市盈率，再減去同日10年國債）
+    滾動市盈率 13.27（中證指數官網 index-perf 欄位 peg，已與2026-10-30事實表「滾動市盈率」12.61核對相符）→ 盈利收益率 7.54%
+    同日10年國債 1.5972% → 股債利差 5.94 個百分點（截至2026-11-27；估值較行情晚，不用混日）
+    當前利差 5.94 個百分點（2026-11-27）
+      全歷史分位 75%（樣本3680日，自2011-06-28起；80分位線 6.09 個百分點）
+      近5年分位 61%（樣本1212日；80分位線 6.31 個百分點）
+      白話：分位75%，略高於中位，股票相對債券稍便宜，但還不到很高的位置。
+      補充：利差接近全歷史80分位，有一部分是因為10年國債處在很低的位置，並不只是滬深300特別便宜。近5年分位更接近中位。
+  【對照】滬深300 000300 股息率口徑
+    中證官方每日估值（僅近約32個交易日）：截至2026-11-27 股息率1（總股本）3.00%、股息率2（計算用股本）2.68%
+    以股息率1計，減去2026-11-27國債 1.5972% → 利差 1.40 個百分點
+    白話：官方股息率長序列只有約20天，樣本太短，不做歷史分位，只報當前值。
+    還原近12月股息率 2.35%（用滬深300 000300 與全收益 H00300 重算，截至2026-11-27；與同日官網股息率1相差 -0.65 個百分點）
+    還原口徑利差僅作長序列參考，因為近期比官網股息率1系統性偏低，不能直接等同官方股息率。
+    當前利差 0.76 個百分點（2026-11-27）
+      全歷史分位 91%（樣本5043日，自2006-03-01起；80分位線 -0.52 個百分點）
+      近5年分位 63%（樣本1212日；80分位線 0.99 個百分點）
+      白話：分位91%，處在偏高區，代表股票相對債券相對便宜。
+  【對照】央企紅利指數 000825 還原殖利率口徑（與規則C同一套還原近12月，只在這裡減去國債，不改規則C）
+    還原近12月 4.42%（截至2026-11-27；同日官網股息率1為 4.29%（差距+0.13 個百分點））
+    減去同日10年國債 1.5972% → 利差 2.82 個百分點
+    當前利差 2.82 個百分點（2026-11-27）
+      全歷史分位 95%（樣本5044日，自2006-03-01起；80分位線 1.81 個百分點）
+      近5年分位 78%（樣本1212日；80分位線 2.85 個百分點）
+      白話：分位95%，處在偏高區，代表股票相對債券相對便宜。
+      補充：相對國債的利差分位很高，主要是國債殖利率降得很低。規則C看的是指數自身殖利率分位，口徑不同，這裡不改規則C。
+  【股指期貨升貼水】基差＝期貨收盤−現貨收盤（正值＝升水，負值＝貼水）；年化基差率＝基差／現貨×365／剩餘日曆日
+    合約行情來源：新浪日K。中金所官網本機連線回傳500，未能直接下載官方日檔。現貨用本機滬深300 000300、中證500 000905、中證1000 000852 收盤，只算同一交易日。
+    當月是距到期最近的合約；主力是當日持倉量最大的合約。近3年分位改看主力年化基差率（剩餘天數較穩定），當月剩不到15日時，年化會被明顯放大，只作當日觀察。
+    滬深300股指期貨 IF（對應現貨 滬深300 000300） 截至2026-11-30
+      當月 IF2612：期貨 4082.6、現貨 4114.32、基差 -31.72 點（貼水0.77%）、距到期 18 日、年化基差率 -15.6%
+      次月 IF2701：期貨 4058.2、現貨 4114.32、基差 -56.12 點（貼水1.36%）、距到期 46 日、年化基差率 -10.8%
+      主力 IF2612：期貨 4082.6、現貨 4114.32、基差 -31.72 點（貼水0.77%）、距到期 18 日、年化基差率 -15.6%（與當月相同）
+      近3年主力年化基差分位（IF2612，樣本726日）：3%
+      白話：主力年化貼水15.6%；近3年分位3%，貼水偏深（或升水偏少）。
+    中證500股指期貨 IC（對應現貨 中證500 000905） 截至2026-11-13
+      當月 IC2611：期貨 6428.6、現貨 6465.49、基差 -36.89 點（貼水0.57%）、距到期 7 日、年化基差率 -29.8%
+      次月 IC2612：期貨 6375.0、現貨 6465.49、基差 -90.49 點（貼水1.40%）、距到期 35 日、年化基差率 -14.6%
+      主力 IC2612：期貨 6375.0、現貨 6465.49、基差 -90.49 點（貼水1.40%）、距到期 35 日、年化基差率 -14.6%（與當月不同，以持倉量較大者為準）
+      近3年主力年化基差分位（IC2612，樣本728日）：14%
+      白話：主力年化貼水14.6%；近3年分位14%，貼水偏深（或升水偏少）。
+      補充：當月只剩 7 日，當月年化 -29.8% 不宜直接跟歷史比，上面分位是主力合約的數字。
+    中證1000股指期貨 IM（對應現貨 中證1000 000852） 截至2026-11-13
+      當月 IM2611：期貨 6330.0、現貨 6357.26、基差 -27.26 點（貼水0.43%）、距到期 7 日、年化基差率 -22.4%
+      次月 IM2612：期貨 6276.8、現貨 6357.26、基差 -80.46 點（貼水1.27%）、距到期 35 日、年化基差率 -13.2%
+      主力 IM2612：期貨 6276.8、現貨 6357.26、基差 -80.46 點（貼水1.27%）、距到期 35 日、年化基差率 -13.2%（與當月不同，以持倉量較大者為準）
+      近3年主力年化基差分位（IM2612，樣本728日）：37%
+      白話：主力年化貼水13.2%；近3年分位37%，處在近3年中間地帶。
+      補充：當月只剩 7 日，當月年化 -22.4% 不宜直接跟歷史比，上面分位是主力合約的數字。
+  ※ 以上兩項均為參考觀察，不觸發加碼或減碼。
+
+資料狀態:融資餘額:上交所尚未發布 2026-11-30 資料,該項缺;中證000825官方接口失敗(The read operation timed out),改試akshare;中證H20955官方接口失敗(The read operation timed out),改試akshare
+※ 回測樣本小(獨立行情約14輪)、同期紅利ETF處於上行趨勢,僅供參考,非下單指令,不保證獲利。</pre><p>回測樣本小、非下單指令、不保證獲利。</p></section></body></html>
